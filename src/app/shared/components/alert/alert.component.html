@@ -1,0 +1,23 @@
+<div [class]="alertClasses()" [attr.role]="resolvedRole()">
+  <span [class]="iconClasses()" aria-hidden="true">{{ iconGlyph() }}</span>
+
+  <div class="alert__content">
+    @if (title(); as headingText) {
+      <p [class]="titleClasses()">{{ headingText }}</p>
+    }
+    <div class="alert__body">
+      <ng-content />
+    </div>
+  </div>
+
+  @if (isDismissible()) {
+    <button
+      type="button"
+      class="alert__dismiss"
+      [attr.aria-label]="dismissLabel()"
+      (click)="onDismiss()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  }
+</div>
