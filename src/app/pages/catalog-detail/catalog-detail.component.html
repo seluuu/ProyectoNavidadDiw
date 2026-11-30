@@ -1,3 +1,139 @@
-<section class="catalog-detail">
-  <h1>Ficha del vehículo</h1>
+<section class="catalog-detail" aria-labelledby="catalog-detail-heading">
+  <div class="catalog-detail__container">
+    <div class="catalog-detail__toolbar">
+      <cm-button variant="ghost" size="sm" routerLink="/catalogo">← Volver al catálogo</cm-button>
+    </div>
+
+    @if (isLoading()) {
+      <div class="catalog-detail__loading" role="status" aria-live="polite" aria-busy="true">
+        <h1 id="catalog-detail-heading" class="visually-hidden">Cargando ficha del vehículo</h1>
+        <p class="catalog-detail__status-text">Cargando ficha técnica del vehículo...</p>
+        <div class="catalog-detail__skeleton" aria-hidden="true">
+          <div class="catalog-detail__skeleton-media"></div>
+          <div class="catalog-detail__skeleton-info">
+            <span class="catalog-detail__skeleton-line catalog-detail__skeleton-line--short"></span>
+            <span class="catalog-detail__skeleton-line catalog-detail__skeleton-line--title"></span>
+            <span class="catalog-detail__skeleton-line"></span>
+            <span class="catalog-detail__skeleton-line"></span>
+          </div>
+        </div>
+      </div>
+    } @else if (hasError()) {
+      <div class="catalog-detail__state">
+        <h1 id="catalog-detail-heading" class="visually-hidden">Error al cargar la ficha</h1>
+        <cm-alert variant="error" title="No se ha podido cargar la ficha técnica">
+          <p>{{ errorMessage() }}</p>
+        </cm-alert>
+        <div class="catalog-detail__state-actions">
+          <cm-button variant="primary" (click)="onRetryLoad()">Reintentar carga</cm-button>
+          <cm-button variant="ghost" routerLink="/catalogo">Volver al catálogo</cm-button>
+        </div>
+      </div>
+    } @else if (isNotFound()) {
+      <div class="catalog-detail__state">
+        <h1 id="catalog-detail-heading" class="visually-hidden">Vehículo no encontrado</h1>
+        <cm-alert variant="warning" title="Vehículo no encontrado">
+          <p>
+            No existe ningún automóvil registrado en el parque cerrado con el identificador
+            solicitado.
+          </p>
+        </cm-alert>
+        <div class="catalog-detail__state-actions">
+          <cm-button variant="primary" routerLink="/catalogo">Explorar catálogo completo</cm-button>
+        </div>
+      </div>
+    } @else if (vehicle(); as item) {
+      <article class="catalog-detail__dossier" aria-labelledby="catalog-detail-heading">
+        <div class="catalog-detail__hero">
+          <figure class="catalog-detail__figure">
+            <img
+              class="catalog-detail__image"
+              [src]="item.image"
+              [alt]="item.imageAlt"
+              width="960"
+              height="640"
+              loading="eager"
+            />
+            <figcaption class="catalog-detail__caption">
+              {{ item.brand }} {{ item.model }} · {{ item.year }}
+            </figcaption>
+          </figure>
+
+          <div class="catalog-detail__summary">
+            <div class="catalog-detail__badges">
+              <cm-badge [variant]="categoryBadgeVariant()">{{ categoryLabel() }}</cm-badge>
+              <cm-badge variant="leather" [isMono]="true">{{ item.year }}</cm-badge>
+              @if (item.isFeatured) {
+                <cm-badge variant="primary">Destacado</cm-badge>
+              }
+            </div>
+
+            <cm-section-title
+              [eyebrow]="item.brand"
+              [title]="item.model"
+              headingLevel="h1"
+              headingId="catalog-detail-heading"
+            />
+
+            <dl class="catalog-detail__highlights">
+              <div class="catalog-detail__highlight-item">
+                <dt class="catalog-detail__highlight-label">Potencia</dt>
+                <dd class="catalog-detail__highlight-value">{{ item.horsePower }} CV</dd>
+              </div>
+              <div class="catalog-detail__highlight-item">
+                <dt class="catalog-detail__highlight-label">Año</dt>
+                <dd class="catalog-detail__highlight-value">{{ item.year }}</dd>
+              </div>
+              @if (item.topSpeedKmh) {
+                <div class="catalog-detail__highlight-item">
+                  <dt class="catalog-detail__highlight-label">Vel. máx.</dt>
+                  <dd class="catalog-detail__highlight-value">{{ item.topSpeedKmh }} km/h</dd>
+                </div>
+              }
+            </dl>
+
+            <div class="catalog-detail__cta">
+              <cm-button variant="primary" routerLink="/inscripcion">
+                Inscribir mi vehículo
+              </cm-button>
+              <cm-button variant="ghost" routerLink="/itinerario">Ver itinerario</cm-button>
+            </div>
+          </div>
+        </div>
+
+        <section class="catalog-detail__section" aria-labelledby="detail-specs-heading">
+          <cm-section-title
+            eyebrow="Documentación de verificación"
+            title="Ficha técnica"
+            headingLevel="h2"
+            headingId="detail-specs-heading"
+          />
+
+          <cm-card tag="div" variant="elevated" padding="lg">
+            <dl class="catalog-detail__specs-grid">
+              @for (spec of specEntries(); track spec.label) {
+                <div class="catalog-detail__spec">
+                  <dt class="catalog-detail__spec-label">{{ spec.label }}</dt>
+                  <dd class="catalog-detail__spec-value">{{ spec.value }}</dd>
+                </div>
+              }
+            </dl>
+          </cm-card>
+        </section>
+
+        <section class="catalog-detail__section" aria-labelledby="detail-history-heading">
+          <cm-section-title
+            eyebrow="Archivo histórico"
+            title="Historial del vehículo"
+            headingLevel="h2"
+            headingId="detail-history-heading"
+          />
+
+          <cm-card tag="div" variant="surface" padding="lg">
+            <p class="catalog-detail__history">{{ item.history }}</p>
+          </cm-card>
+        </section>
+      </article>
+    }
+  </div>
 </section>

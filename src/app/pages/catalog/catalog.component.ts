@@ -2,18 +2,32 @@ import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/cor
 
 import { VehicleCategory, VehicleSortOption } from '../../core/models/vehicle.model';
 import { VehicleService } from '../../core/services/vehicle.service';
+import { AlertComponent } from '../../shared/components/alert/alert.component';
+import { BadgeComponent } from '../../shared/components/badge/badge.component';
+import { ButtonComponent } from '../../shared/components/button/button.component';
+import { CardComponent } from '../../shared/components/card/card.component';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title.component';
 import { VehicleCardComponent } from '../../shared/components/vehicle-card/vehicle-card.component';
 import { CatalogFiltersComponent } from './components/catalog-filters/catalog-filters.component';
 
+const SKELETON_CARD_COUNT = 6;
+
 /**
  * Vista principal del catálogo interactivo (`/catalogo`).
- * Conecta los controles de filtrado y la rejilla CSS Grid de vehículos directamente
- * a las señales reactivas de `VehicleService`.
+ * Conecta los controles de filtrado, la rejilla CSS Grid y los estados de carga,
+ * error y resultado vacío directamente a las señales reactivas de `VehicleService`.
  */
 @Component({
   selector: 'cm-catalog',
-  imports: [CatalogFiltersComponent, SectionTitleComponent, VehicleCardComponent],
+  imports: [
+    AlertComponent,
+    BadgeComponent,
+    ButtonComponent,
+    CardComponent,
+    CatalogFiltersComponent,
+    SectionTitleComponent,
+    VehicleCardComponent,
+  ],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,6 +35,11 @@ import { CatalogFiltersComponent } from './components/catalog-filters/catalog-fi
 export class CatalogComponent implements OnInit {
   private readonly vehicleService = inject(VehicleService);
 
+  protected readonly skeletonItems = Array.from({ length: SKELETON_CARD_COUNT }, (_, i) => i);
+
+  protected readonly isLoading = this.vehicleService.isLoading;
+  protected readonly hasError = this.vehicleService.hasError;
+  protected readonly errorMessage = this.vehicleService.errorMessage;
   protected readonly filteredVehicles = this.vehicleService.filteredVehicles;
   protected readonly searchTerm = this.vehicleService.searchTerm;
   protected readonly selectedCategory = this.vehicleService.selectedCategory;
@@ -53,5 +72,9 @@ export class CatalogComponent implements OnInit {
 
   protected onResetFilters(): void {
     this.vehicleService.resetFilters();
+  }
+
+  protected onRetryLoad(): void {
+    this.vehicleService.load(true);
   }
 }

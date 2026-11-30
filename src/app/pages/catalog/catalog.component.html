@@ -28,11 +28,61 @@
     <section class="catalog__results" aria-labelledby="catalog-results-heading">
       <h2 id="catalog-results-heading" class="visually-hidden">Listado de vehículos históricos</h2>
 
-      <div class="catalog__grid">
-        @for (vehicle of filteredVehicles(); track vehicle.id) {
-          <cm-vehicle-card [vehicle]="vehicle" />
-        }
-      </div>
+      @if (isLoading()) {
+        <div class="catalog__loading" role="status" aria-live="polite" aria-busy="true">
+          <p class="catalog__status-text">Cargando catálogo de vehículos históricos...</p>
+          <div class="catalog__grid" aria-hidden="true">
+            @for (slot of skeletonItems; track slot) {
+              <div class="catalog__skeleton-card">
+                <div class="catalog__skeleton-media"></div>
+                <div class="catalog__skeleton-body">
+                  <span class="catalog__skeleton-line catalog__skeleton-line--short"></span>
+                  <span class="catalog__skeleton-line catalog__skeleton-line--title"></span>
+                  <span class="catalog__skeleton-line"></span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      } @else if (hasError()) {
+        <div class="catalog__state">
+          <cm-alert variant="error" title="No se ha podido cargar el catálogo">
+            <p>{{ errorMessage() }}</p>
+          </cm-alert>
+          <div class="catalog__state-actions">
+            <cm-button variant="primary" (click)="onRetryLoad()">Reintentar carga</cm-button>
+          </div>
+        </div>
+      } @else if (filteredVehicles().length === 0) {
+        <div class="catalog__empty" role="status" aria-live="polite">
+          <cm-card tag="div" variant="elevated" padding="lg">
+            <div class="catalog__empty-content">
+              <cm-badge variant="leather" [isMono]="true">0 resultados</cm-badge>
+
+              @if (hasActiveFilters()) {
+                <h3 class="catalog__empty-title">Ningún vehículo coincide</h3>
+                <p class="catalog__empty-text">
+                  No hay automóviles que cumplan los filtros seleccionados. Prueba a limpiar los
+                  criterios o ampliar el año máximo permitido.
+                </p>
+                <cm-button variant="primary" (click)="onResetFilters()">Limpiar filtros</cm-button>
+              } @else {
+                <h3 class="catalog__empty-title">Sin vehículos publicados</h3>
+                <p class="catalog__empty-text">
+                  Actualmente no hay automóviles disponibles en el parque cerrado.
+                </p>
+                <cm-button variant="ghost" (click)="onRetryLoad()">Recargar catálogo</cm-button>
+              }
+            </div>
+          </cm-card>
+        </div>
+      } @else {
+        <div class="catalog__grid">
+          @for (vehicle of filteredVehicles(); track vehicle.id) {
+            <cm-vehicle-card [vehicle]="vehicle" />
+          }
+        </div>
+      }
     </section>
   </div>
 </section>

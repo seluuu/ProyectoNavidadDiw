@@ -1,1 +1,231 @@
-// Estilos de la ficha detallada de vehículo (pendiente de maquetación en fases posteriores).
+@use 'variables' as *;
+@use 'mixins' as *;
+
+@keyframes detail-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.catalog-detail {
+  padding-block: $space-6;
+
+  @include respond-to(tablet) {
+    padding-block: $space-7;
+  }
+
+  @include respond-to(desktop) {
+    padding-block: $space-8;
+  }
+
+  &__container {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+  }
+
+  &__loading,
+  &__state,
+  &__summary,
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+  }
+
+  &__status-text {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  &__skeleton,
+  &__hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    align-items: start;
+
+    @include respond-to(desktop) {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: $space-7;
+    }
+  }
+
+  &__skeleton-media {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: $radius-md;
+    background-color: $color-bg-surface;
+    border: $border-width-thin solid $color-border-subtle;
+    animation: detail-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__skeleton-info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    padding: $space-5;
+    border-radius: $radius-md;
+    background-color: $color-bg-surface;
+    border: $border-width-thin solid $color-border-subtle;
+  }
+
+  &__skeleton-line {
+    display: block;
+    width: 100%;
+    height: $space-4;
+    border-radius: $radius-sm;
+    background-color: $color-border-subtle;
+    animation: detail-pulse 1.4s ease-in-out infinite;
+
+    &--short {
+      width: 40%;
+    }
+
+    &--title {
+      width: 80%;
+      height: $space-6;
+    }
+  }
+
+  &__state-actions,
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+
+  &__dossier {
+    display: flex;
+    flex-direction: column;
+    gap: $space-7;
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: $color-bg-dark;
+    border: $border-width-thin solid $color-border-accent;
+    border-radius: $radius-md;
+    box-shadow: $shadow-elevated;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  &__caption {
+    padding: $space-3 $space-4;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+    color: $color-cream-300;
+    border-top: $border-width-thin solid $color-border-accent;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-3;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__highlight-item,
+  &__spec {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__highlight-item {
+    padding: $space-4;
+    background-color: $color-bg-surface;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-sm;
+  }
+
+  &__highlight-label,
+  &__spec-label {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+    color: $color-text-secondary;
+  }
+
+  &__spec-label {
+    color: $color-text-accent;
+  }
+
+  &__highlight-value,
+  &__spec-value {
+    font-family: $font-mono;
+    line-height: $line-height-mono;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__highlight-value {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-brg-700;
+  }
+
+  &__spec-value {
+    font-size: $font-size-base;
+    color: $color-text-primary;
+  }
+
+  &__specs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-5;
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__spec {
+    padding-bottom: $space-3;
+    border-bottom: $border-width-thin solid $color-border-subtle;
+  }
+
+  &__history {
+    max-width: $container-narrow;
+    padding-inline-start: $space-4;
+    border-inline-start: $border-width-thick solid $color-border-accent;
+    font-size: $font-size-md;
+    line-height: $line-height-base;
+    color: $color-text-primary;
+  }
+}

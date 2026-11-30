@@ -53,30 +53,56 @@ describe('CatalogComponent', () => {
     httpMock.verify();
   });
 
-  it('should load vehicles into CSS grid cards and filter them reactively from UI controls', async () => {
+  it('should render loading skeletons, then vehicles, and handle empty filter recovery', async () => {
     const fixture = TestBed.createComponent(CatalogComponent);
     fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('[aria-busy="true"]')).toBeTruthy();
+    expect(host.querySelectorAll('.catalog__skeleton-card').length).toBe(6);
 
     const request = httpMock.expectOne('data/vehicles.json');
     request.flush(TEST_VEHICLES);
     await fixture.whenStable();
 
-    const host = fixture.nativeElement as HTMLElement;
     expect(host.querySelectorAll('.catalog__grid article').length).toBe(2);
 
     const searchInput = host.querySelector<HTMLInputElement>('#catalog-search');
     if (searchInput) {
-      searchInput.value = 'Jaguar';
+      searchInput.value = 'inexistente';
       searchInput.dispatchEvent(new Event('input'));
     }
     await fixture.whenStable();
 
-    const cards = host.querySelectorAll('.catalog__grid article');
-    expect(cards.length).toBe(1);
-    expect(cards[0].textContent).toContain('E-Type Serie 1 Coupé');
+    expect(host.querySelector('.catalog__empty')?.textContent).toContain(
+      'Ningún vehículo coincide',
+    );
 
-    const resetButton = host.querySelector<HTMLButtonElement>('.catalog-filters button');
-    resetButton?.click();
+    const emptyResetButton = host.querySelector<HTMLButtonElement>('.catalog__empty button');
+    emptyResetButton?.click();
+    await fixture.whenStable();
+
+    expect(host.querySelectorAll('.catalog__grid article').length).toBe(2);
+  });
+
+  it('should render error alert on HTTP failure and reload catalog on retry', async () => {
+    const fixture = TestBed.createComponent(CatalogComponent);
+    fixture.detectChanges();
+
+    const failedRequest = httpMock.expectOne('data/vehicles.json');
+    failedRequest.flush('Error de red', { status: 500, statusText: 'Server Error' });
+    await fixture.whenStable();
+
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain(
+      'No se ha podido cargar el catálogo',
+    );
+
+    const retryButton = host.querySelector<HTMLButtonElement>('.catalog__state-actions button');
+    retryButton?.click();
+
+    const retryRequest = httpMock.expectOne('data/vehicles.json');
+    retryRequest.flush(TEST_VEHICLES);
     await fixture.whenStable();
 
     expect(host.querySelectorAll('.catalog__grid article').length).toBe(2);
