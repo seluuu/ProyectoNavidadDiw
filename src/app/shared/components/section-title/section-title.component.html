@@ -1,0 +1,32 @@
+<div [class]="rootClasses()">
+  @if (eyebrow(); as eyebrowText) {
+    <p [class]="eyebrowClasses()">{{ eyebrowText }}</p>
+  }
+
+  @switch (headingLevel()) {
+    @case ('h1') {
+      <h1 [class]="headingClasses()" [attr.id]="headingId()">{{ title() }}</h1>
+    }
+    @case ('h3') {
+      <h3 [class]="headingClasses()" [attr.id]="headingId()">{{ title() }}</h3>
+    }
+    @case ('h4') {
+      <h4 [class]="headingClasses()" [attr.id]="headingId()">{{ title() }}</h4>
+    }
+    @default {
+      <h2 [class]="headingClasses()" [attr.id]="headingId()">{{ title() }}</h2>
+    }
+  }
+
+  <div [class]="ruleClasses()" aria-hidden="true">
+    @if (align() === 'center') {
+      <span [class]="ruleChromeClasses()"></span>
+    }
+    <span [class]="ruleAccentClasses()"></span>
+    <span [class]="ruleChromeClasses()"></span>
+  </div>
+
+  @if (subtitle(); as subtitleText) {
+    <p [class]="subtitleClasses()">{{ subtitleText }}</p>
+  }
+</div>

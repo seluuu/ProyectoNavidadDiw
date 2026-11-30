@@ -1,0 +1,53 @@
+@if (layout() === 'stacked') {
+  <div class="form-field__label-row">
+    <label [class]="labelClasses()" [attr.for]="resolvedId()">
+      {{ label() }}
+      @if (isRequired()) {
+        <span class="form-field__required" aria-hidden="true">*</span>
+        <span class="visually-hidden">(obligatorio)</span>
+      }
+    </label>
+    @if (characterCount(); as countText) {
+      <span class="form-field__counter">{{ countText }}</span>
+    }
+  </div>
+}
+
+@if (layout() === 'group') {
+  <span [id]="legendId()" [class]="legendClasses()">
+    {{ label() }}
+    @if (isRequired()) {
+      <span class="form-field__required" aria-hidden="true">*</span>
+      <span class="visually-hidden">(obligatorio)</span>
+    }
+  </span>
+}
+
+<div [class]="controlContainerClasses()">
+  <ng-content />
+  @if (layout() === 'choice') {
+    <label [class]="choiceLabelClasses()" [attr.for]="resolvedId()">
+      {{ label() }}
+      @if (isRequired()) {
+        <span class="form-field__required" aria-hidden="true">*</span>
+        <span class="visually-hidden">(obligatorio)</span>
+      }
+    </label>
+  }
+</div>
+
+@if (hint(); as hintText) {
+  <p [id]="hintId()" class="form-field__hint">{{ hintText }}</p>
+}
+
+@if (errorMessage(); as error) {
+  <p [id]="errorId()" class="form-field__message form-field__message--error" role="alert">
+    <span class="form-field__message-icon" aria-hidden="true">!</span>
+    <span>{{ error }}</span>
+  </p>
+} @else if (successMessage(); as success) {
+  <p [id]="successId()" class="form-field__message form-field__message--success" role="status">
+    <span class="form-field__message-icon" aria-hidden="true">✓</span>
+    <span>{{ success }}</span>
+  </p>
+}

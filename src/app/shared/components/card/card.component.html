@@ -1,0 +1,24 @@
+<ng-template #cardContent>
+  <div class="card__media"><ng-content select="[cardMedia]" /></div>
+  <div [class]="headerClasses()"><ng-content select="[cardHeader]" /></div>
+  <div [class]="bodyClasses()"><ng-content /></div>
+  <div [class]="footerClasses()"><ng-content select="[cardFooter]" /></div>
+</ng-template>
+
+@switch (tag()) {
+  @case ('div') {
+    <div [class]="cardClasses()" [attr.aria-labelledby]="ariaLabelledBy()">
+      <ng-container [ngTemplateOutlet]="cardContent" />
+    </div>
+  }
+  @case ('section') {
+    <section [class]="cardClasses()" [attr.aria-labelledby]="ariaLabelledBy()">
+      <ng-container [ngTemplateOutlet]="cardContent" />
+    </section>
+  }
+  @default {
+    <article [class]="cardClasses()" [attr.aria-labelledby]="ariaLabelledBy()">
+      <ng-container [ngTemplateOutlet]="cardContent" />
+    </article>
+  }
+}

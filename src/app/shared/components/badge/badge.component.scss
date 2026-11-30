@@ -1,0 +1,80 @@
+@use 'variables' as *;
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-1;
+  font-family: $font-body;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-snug;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: $border-width-thin solid transparent;
+  border-radius: $radius-sm;
+
+  &--sm {
+    padding: $space-0 $space-2;
+    font-size: $font-size-xs;
+  }
+
+  &--md {
+    padding: $space-1 $space-3;
+    font-size: $font-size-xs;
+  }
+
+  &--mono {
+    font-family: $font-mono;
+    line-height: $line-height-mono;
+    letter-spacing: $letter-spacing-wider;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--neutral {
+    background-color: $color-bg-subtle;
+    border-color: $color-border-subtle;
+    color: $color-text-primary;
+  }
+
+  &--primary {
+    background-color: $color-brg-500;
+    border-color: $color-brg-700;
+    color: $color-text-on-dark;
+  }
+
+  &--secondary {
+    background-color: $color-burgundy-500;
+    border-color: $color-burgundy-700;
+    color: $color-text-on-dark;
+  }
+
+  &--leather {
+    background-color: $color-bg-base;
+    border-color: $color-border-strong;
+    color: $color-text-accent;
+  }
+
+  &--success {
+    background-color: $color-success-bg;
+    border-color: $color-success;
+    color: $color-success;
+  }
+
+  &--warning {
+    background-color: $color-warning-bg;
+    border-color: $color-warning;
+    color: $color-warning;
+  }
+
+  &--error {
+    background-color: $color-error-bg;
+    border-color: $color-error;
+    color: $color-error;
+  }
+}
