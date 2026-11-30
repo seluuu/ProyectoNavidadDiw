@@ -1,22 +1,38 @@
-<section class="catalog">
+<section class="catalog" aria-labelledby="catalog-heading">
   <div class="catalog__container">
-    <p class="catalog__eyebrow">Parque Cerrado · 1920–1985</p>
-    <h1 class="catalog__title">Catálogo de vehículos</h1>
-    <p class="catalog__lead">
-      Listado interactivo filtrable en tiempo real con señales reactivas por categoría, año,
-      potencia y búsqueda de marca o modelo, con acceso a la ficha técnica de cada automóvil.
-    </p>
+    <cm-section-title
+      eyebrow="Parque Cerrado · 1920–1985"
+      title="Catálogo de vehículos"
+      subtitle="Filtra en tiempo real los automóviles históricos inscritos por marca, categoría, año y potencia, y accede a su ficha técnica completa."
+      headingLevel="h1"
+      headingId="catalog-heading"
+    />
 
-    <article class="catalog__panel">
-      <h2 class="catalog__panel-title">Sección en preparación</h2>
-      <p class="catalog__panel-text">
-        En la Fase 4 se integrarán el archivo JSON de vehículos históricos, los filtros reactivos y
-        la rejilla de tarjetas con enlace a cada ficha técnica.
-      </p>
-      <div class="catalog__actions">
-        <cm-button variant="primary" routerLink="/inscripcion">Participar con mi clásico</cm-button>
-        <cm-button variant="ghost" routerLink="/">Volver a inicio</cm-button>
+    <cm-catalog-filters
+      [searchTerm]="searchTerm()"
+      [selectedCategory]="selectedCategory()"
+      [maxYear]="maxYear()"
+      [minYearBound]="yearBounds().min"
+      [maxYearBound]="yearBounds().max"
+      [sortBy]="sortBy()"
+      [resultsCount]="resultsCount()"
+      [totalCount]="totalCount()"
+      [hasActiveFilters]="hasActiveFilters()"
+      (searchTermChange)="onSearchTermChange($event)"
+      (categoryChange)="onCategoryChange($event)"
+      (maxYearChange)="onMaxYearChange($event)"
+      (sortByChange)="onSortByChange($event)"
+      (resetFilters)="onResetFilters()"
+    />
+
+    <section class="catalog__results" aria-labelledby="catalog-results-heading">
+      <h2 id="catalog-results-heading" class="visually-hidden">Listado de vehículos históricos</h2>
+
+      <div class="catalog__grid">
+        @for (vehicle of filteredVehicles(); track vehicle.id) {
+          <cm-vehicle-card [vehicle]="vehicle" />
+        }
       </div>
-    </article>
+    </section>
   </div>
 </section>

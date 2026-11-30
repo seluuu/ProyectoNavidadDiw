@@ -1,0 +1,74 @@
+<section class="catalog-filters" aria-labelledby="catalog-filters-heading">
+  <h2 id="catalog-filters-heading" class="visually-hidden">Filtros del catálogo de vehículos</h2>
+
+  <div class="catalog-filters__grid">
+    <cm-form-field
+      class="catalog-filters__search"
+      label="Buscar vehículo"
+      controlId="catalog-search"
+    >
+      <input
+        cmFormControl
+        type="search"
+        placeholder="Marca, modelo, motor o año..."
+        autocomplete="off"
+        [value]="searchTerm()"
+        (input)="onSearchInput($event)"
+      />
+    </cm-form-field>
+
+    <cm-form-field label="Categoría" controlId="catalog-category">
+      <select cmFormControl [value]="selectedCategory()" (change)="onCategoryChange($event)">
+        @for (option of categoryOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </cm-form-field>
+
+    <cm-form-field
+      label="Año máximo"
+      controlId="catalog-max-year"
+      [characterCount]="maxYearDisplay()"
+    >
+      <div class="catalog-filters__range-control">
+        <input
+          id="catalog-max-year"
+          class="catalog-filters__range"
+          type="range"
+          [min]="minYearBound()"
+          [max]="maxYearBound()"
+          [value]="maxYear()"
+          [attr.aria-valuetext]="maxYearAriaText()"
+          (input)="onMaxYearInput($event)"
+        />
+        <div class="catalog-filters__range-scale" aria-hidden="true">
+          <span>{{ minYearBound() }}</span>
+          <span>{{ maxYearBound() }}</span>
+        </div>
+      </div>
+    </cm-form-field>
+
+    <cm-form-field label="Ordenar por" controlId="catalog-sort">
+      <select cmFormControl [value]="sortBy()" (change)="onSortChange($event)">
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </cm-form-field>
+  </div>
+
+  <div class="catalog-filters__footer">
+    <p class="catalog-filters__count" aria-live="polite" aria-atomic="true">
+      {{ resultsSummaryText() }}
+    </p>
+
+    <cm-button
+      variant="ghost"
+      size="sm"
+      [isDisabled]="!hasActiveFilters()"
+      (click)="onResetClick()"
+    >
+      Limpiar filtros
+    </cm-button>
+  </div>
+</section>

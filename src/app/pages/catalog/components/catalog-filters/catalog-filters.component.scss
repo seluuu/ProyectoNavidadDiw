@@ -1,0 +1,86 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.catalog-filters {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  padding: $space-4;
+  background-color: $color-bg-surface;
+  border: $border-width-thin solid $color-border-accent;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+
+  @include respond-to(tablet) {
+    padding: $space-5;
+  }
+
+  @include respond-to(desktop) {
+    padding: $space-6;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+    align-items: start;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: $space-5;
+    }
+  }
+
+  &__range-control {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__range {
+    width: 100%;
+    min-height: $control-min-height;
+    margin: $space-0;
+    accent-color: $color-brg-500;
+    cursor: pointer;
+
+    @include focus-ring($color-focus);
+  }
+
+  &__range-scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    line-height: $line-height-mono;
+    font-variant-numeric: tabular-nums;
+    color: $color-text-secondary;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding-top: $space-4;
+    border-top: $border-width-thin solid $color-border-subtle;
+  }
+
+  &__count {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-mono;
+    font-variant-numeric: tabular-nums;
+    color: $color-brg-700;
+  }
+}

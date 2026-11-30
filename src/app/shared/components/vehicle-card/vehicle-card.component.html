@@ -1,0 +1,60 @@
+<cm-card
+  class="vehicle-card"
+  tag="article"
+  [variant]="cardVariant()"
+  padding="md"
+  [isInteractive]="true"
+  [ariaLabelledBy]="headingId()"
+>
+  <div class="vehicle-card__media" cardMedia>
+    <img
+      class="vehicle-card__image"
+      [src]="vehicle().image"
+      [alt]="vehicle().imageAlt"
+      width="960"
+      height="640"
+      [attr.loading]="isPriorityImage() ? 'eager' : 'lazy'"
+    />
+    @if (vehicle().isFeatured) {
+      <span class="vehicle-card__featured-badge">
+        <cm-badge variant="primary" size="sm">Destacado</cm-badge>
+      </span>
+    }
+  </div>
+
+  <div class="vehicle-card__meta" cardHeader>
+    <cm-badge [variant]="categoryBadgeVariant()" size="sm">{{ categoryLabel() }}</cm-badge>
+    <cm-badge variant="leather" size="sm" [isMono]="true">{{ vehicle().year }}</cm-badge>
+  </div>
+
+  <p class="vehicle-card__brand">{{ vehicle().brand }}</p>
+
+  @if (headingLevel() === 'h2') {
+    <h2 [id]="headingId()" [class]="titleClasses()">{{ vehicle().model }}</h2>
+  } @else {
+    <h3 [id]="headingId()" [class]="titleClasses()">{{ vehicle().model }}</h3>
+  }
+
+  <dl class="vehicle-card__specs">
+    <div class="vehicle-card__spec-item">
+      <dt class="vehicle-card__spec-label">Potencia</dt>
+      <dd class="vehicle-card__spec-value">{{ vehicle().horsePower }} CV</dd>
+    </div>
+    <div class="vehicle-card__spec-item">
+      <dt class="vehicle-card__spec-label">Motor</dt>
+      <dd class="vehicle-card__spec-value">{{ vehicle().engine }}</dd>
+    </div>
+  </dl>
+
+  <div class="vehicle-card__footer" cardFooter>
+    <span class="vehicle-card__owner">{{ vehicle().owner }}</span>
+    <cm-button
+      variant="ghost"
+      size="sm"
+      [routerLink]="detailRoute()"
+      [ariaLabel]="detailAriaLabel()"
+    >
+      Ver ficha
+    </cm-button>
+  </div>
+</cm-card>
