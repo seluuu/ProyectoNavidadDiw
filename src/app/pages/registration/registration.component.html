@@ -1,22 +1,323 @@
-<section class="registration">
+<section class="registration" aria-labelledby="registration-heading">
   <div class="registration__container">
-    <p class="registration__eyebrow">Registro oficial · Participantes y vehículos</p>
-    <h1 class="registration__title">Inscripción</h1>
-    <p class="registration__lead">
-      Formulario reactivo para la solicitud de dorsal con validación de datos del participante,
-      características técnicas del vehículo histórico y aceptación de las bases del evento.
-    </p>
+    <cm-section-title
+      [eyebrow]="'Registro oficial · ' + event.dateLabel"
+      title="Solicitud de inscripción"
+      subtitle="Completa los datos del piloto, las especificaciones de tu vehículo histórico y la aceptación reglamentaria para solicitar dorsal."
+      headingLevel="h1"
+      headingId="registration-heading"
+    />
 
-    <article class="registration__panel">
-      <h2 class="registration__panel-title">Sección en preparación</h2>
-      <p class="registration__panel-text">
-        En la Fase 5 se construirá el formulario completo agrupado con fieldset/legend, validadores
-        personalizados (DNI/NIE, mayoría de edad y matrícula) y confirmación accesible.
-      </p>
-      <div class="registration__actions">
-        <cm-button variant="secondary" routerLink="/itinerario">Ver itinerario</cm-button>
-        <cm-button variant="ghost" routerLink="/catalogo">Consultar catálogo</cm-button>
-      </div>
-    </article>
+    @if (submittedRegistration(); as submission) {
+      <cm-registration-confirmation
+        [submission]="submission"
+        (newRegistration)="onStartNewRegistration()"
+      />
+    } @else {
+      @if (validationSummary().length > 0) {
+        <div
+          #errorSummary
+          class="registration__summary"
+          tabindex="-1"
+          aria-label="Resumen de errores del formulario"
+        >
+          <cm-alert variant="error" title="Revisa los campos marcados antes de enviar">
+            <p class="registration__summary-intro">{{ summaryDescription() }}</p>
+            <ul class="registration__summary-list">
+              @for (item of validationSummary(); track item.controlId) {
+                <li class="registration__summary-item">
+                  <button
+                    type="button"
+                    class="registration__summary-link"
+                    (click)="onFocusControl(item.controlId)"
+                  >
+                    <strong class="registration__summary-field">{{ item.label }}:</strong>
+                    {{ item.message }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </cm-alert>
+        </div>
+      }
+
+      <form
+        class="registration__form"
+        [formGroup]="registrationForm"
+        (ngSubmit)="onSubmit()"
+        novalidate
+      >
+        <fieldset class="registration__fieldset" formGroupName="participant">
+          <legend class="registration__legend">
+            <span class="registration__step" aria-hidden="true">01</span>
+            Datos del participante
+          </legend>
+
+          <div class="registration__fields">
+            <cm-form-field
+              label="Nombre completo"
+              controlId="participant-full-name"
+              hint="Nombre y apellidos tal como figuran en el documento de identidad."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().fullName"
+              [state]="fieldStates().fullName"
+            >
+              <input
+                cmFormControl
+                type="text"
+                formControlName="fullName"
+                autocomplete="name"
+                placeholder="Ej. Elena Domínguez Herrera"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="DNI o NIE"
+              controlId="participant-dni"
+              hint="8 dígitos y letra (DNI) o X/Y/Z seguido de 7 dígitos y letra (NIE)."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().dni"
+              [state]="fieldStates().dni"
+            >
+              <input
+                cmFormControl
+                type="text"
+                formControlName="dni"
+                autocomplete="off"
+                placeholder="Ej. 12345678Z"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Correo electrónico"
+              controlId="participant-email"
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().email"
+              [state]="fieldStates().email"
+            >
+              <input
+                cmFormControl
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                placeholder="piloto@classicmotorclub.es"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Teléfono de contacto"
+              controlId="participant-phone"
+              hint="9 dígitos sin prefijo internacional."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().phone"
+              [state]="fieldStates().phone"
+            >
+              <input
+                cmFormControl
+                type="tel"
+                formControlName="phone"
+                autocomplete="tel"
+                inputmode="numeric"
+                placeholder="600123456"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Fecha de nacimiento"
+              controlId="participant-birth-date"
+              hint="Es obligatorio ser mayor de edad (≥ 18 años) en la fecha del evento."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().birthDate"
+              [state]="fieldStates().birthDate"
+            >
+              <input cmFormControl type="date" formControlName="birthDate" autocomplete="bday" />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Número de acompañantes"
+              controlId="participant-companions"
+              hint="Entre 0 y 3 acompañantes para el almuerzo de hermandad."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().companions"
+              [state]="fieldStates().companions"
+            >
+              <input
+                cmFormControl
+                type="number"
+                formControlName="companions"
+                [min]="minCompanions"
+                [max]="maxCompanions"
+                step="1"
+              />
+            </cm-form-field>
+          </div>
+        </fieldset>
+
+        <fieldset class="registration__fieldset" formGroupName="vehicle">
+          <legend class="registration__legend">
+            <span class="registration__step" aria-hidden="true">02</span>
+            Datos del vehículo histórico
+          </legend>
+
+          <div class="registration__fields">
+            <cm-form-field
+              label="Marca"
+              controlId="vehicle-brand"
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().brand"
+              [state]="fieldStates().brand"
+            >
+              <input
+                cmFormControl
+                type="text"
+                formControlName="brand"
+                placeholder="Ej. Jaguar, Porsche, Pegaso"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Modelo"
+              controlId="vehicle-model"
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().model"
+              [state]="fieldStates().model"
+            >
+              <input
+                cmFormControl
+                type="text"
+                formControlName="model"
+                placeholder="Ej. E-Type Serie 1 Coupé"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Año de fabricación"
+              controlId="vehicle-year"
+              [hint]="'Admitidos entre ' + minVehicleYear + ' y ' + maxVehicleYear + '.'"
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().year"
+              [state]="fieldStates().year"
+            >
+              <input
+                cmFormControl
+                type="number"
+                formControlName="year"
+                [min]="minVehicleYear"
+                [max]="maxVehicleYear"
+                step="1"
+                placeholder="1963"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Matrícula"
+              controlId="vehicle-plate"
+              hint="Formatos válidos: moderna (1234 ABC), histórica (H 1234 ABC) o provincial."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().plate"
+              [state]="fieldStates().plate"
+            >
+              <input
+                cmFormControl
+                type="text"
+                formControlName="plate"
+                autocomplete="off"
+                placeholder="Ej. H 1963 BCM"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              label="Categoría histórica"
+              controlId="vehicle-category"
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().category"
+              [state]="fieldStates().category"
+            >
+              <select cmFormControl formControlName="category">
+                <option value="">Selecciona una categoría</option>
+                @for (option of categoryOptions; track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+            </cm-form-field>
+
+            <cm-form-field
+              label="Potencia (CV)"
+              controlId="vehicle-power"
+              hint="Potencia declarada en ficha técnica (mayor que 0)."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().horsePower"
+              [state]="fieldStates().horsePower"
+            >
+              <input
+                cmFormControl
+                type="number"
+                formControlName="horsePower"
+                [min]="minHorsePower"
+                step="1"
+                placeholder="265"
+              />
+            </cm-form-field>
+
+            <cm-form-field
+              class="registration__field-full"
+              label="Breve historial del vehículo"
+              controlId="vehicle-history"
+              hint="Restauraciones, palmarés o curiosidades relevantes (máx. 500 caracteres)."
+              [characterCount]="historyCountLabel()"
+              [errorMessage]="fieldErrors().history"
+              [state]="fieldStates().history"
+            >
+              <textarea
+                cmFormControl
+                formControlName="history"
+                rows="4"
+                placeholder="Describe brevemente la procedencia y conservación del automóvil..."
+              ></textarea>
+            </cm-form-field>
+          </div>
+        </fieldset>
+
+        <fieldset class="registration__fieldset" formGroupName="legal">
+          <legend class="registration__legend">
+            <span class="registration__step" aria-hidden="true">03</span>
+            Bases reglamentarias y privacidad
+          </legend>
+
+          <div class="registration__legal-fields">
+            <cm-form-field
+              layout="choice"
+              controlId="legal-accept-rules"
+              label="Acepto las bases técnicas, normas de regularidad y seguro obligatorio del I Rally Classic Motor."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().acceptRules"
+              [state]="fieldStates().acceptRules"
+            >
+              <input cmFormControl type="checkbox" formControlName="acceptRules" />
+            </cm-form-field>
+
+            <cm-form-field
+              layout="choice"
+              controlId="legal-accept-privacy"
+              label="He leído y acepto la política de privacidad para la gestión de acreditaciones y dorsales."
+              [isRequired]="true"
+              [errorMessage]="fieldErrors().acceptPrivacy"
+              [state]="fieldStates().acceptPrivacy"
+            >
+              <input cmFormControl type="checkbox" formControlName="acceptPrivacy" />
+            </cm-form-field>
+          </div>
+        </fieldset>
+
+        <div class="registration__actions">
+          <cm-button type="submit" variant="primary" size="lg">
+            Enviar solicitud de inscripción
+          </cm-button>
+          <cm-button type="button" variant="ghost" (click)="onResetForm()">
+            Restablecer formulario
+          </cm-button>
+        </div>
+      </form>
+    }
   </div>
 </section>

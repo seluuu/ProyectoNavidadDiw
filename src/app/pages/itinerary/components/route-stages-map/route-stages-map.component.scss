@@ -1,0 +1,223 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.route-map {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: $border-width-thin solid $color-border-accent;
+    border-radius: $radius-md;
+    background-color: $color-bg-surface;
+    box-shadow: $shadow-card;
+  }
+
+  &__svg {
+    width: 100%;
+    height: auto;
+  }
+
+  &__bg {
+    fill: $color-bg-base;
+  }
+
+  &__contours {
+    fill: none;
+    stroke: $color-border-subtle;
+    stroke-width: $border-width-thin;
+    opacity: 0.65;
+  }
+
+  &__path-transit,
+  &__path-regularity {
+    fill: none;
+    stroke-width: $border-width-thick;
+    stroke-linecap: round;
+  }
+
+  &__path-transit {
+    stroke: $color-brg-500;
+    stroke-dasharray: $space-2 $space-2;
+  }
+
+  &__path-regularity {
+    stroke: $color-burgundy-500;
+  }
+
+  &__node-hub {
+    fill: $color-brg-700;
+    stroke: $color-leather-300;
+    stroke-width: $border-width-medium;
+  }
+
+  &__node {
+    fill: $color-bg-elevated;
+    stroke: $color-border-strong;
+    stroke-width: $border-width-medium;
+  }
+
+  &__badge-transit,
+  &__badge-regularity {
+    stroke: $color-bg-elevated;
+    stroke-width: $border-width-medium;
+  }
+
+  &__badge-transit {
+    fill: $color-brg-500;
+  }
+
+  &__badge-regularity {
+    fill: $color-burgundy-500;
+  }
+
+  &__badge-text {
+    fill: $color-text-on-dark;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+  }
+
+  &__city-hub {
+    fill: $color-brg-700;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: $letter-spacing-wide;
+  }
+
+  &__city {
+    fill: $color-text-primary;
+    font-family: $font-body;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__altitude {
+    fill: $color-text-accent;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border-top: $border-width-thin solid $color-border-subtle;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text-primary;
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__swatch {
+    display: inline-block;
+    width: $space-5;
+    height: $border-width-thick;
+    border-radius: $radius-sm;
+
+    &--regularity {
+      background-color: $color-burgundy-500;
+    }
+
+    &--transit {
+      border-top: $border-width-thick dashed $color-brg-500;
+    }
+  }
+
+  &__legend-total {
+    font-weight: $font-weight-bold;
+    color: $color-brg-700;
+  }
+
+  &__list-block {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__list-heading,
+  &__stage-name {
+    color: $color-brg-700;
+  }
+
+  &__stage-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-5;
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__stage-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    width: 100%;
+  }
+
+  &__stage-route {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+    color: $color-text-accent;
+  }
+
+  &__stage-highlights {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  &__stage-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-2;
+    width: 100%;
+  }
+
+  &__meta-entry {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__meta-label {
+    font-size: $font-size-xs;
+    text-transform: uppercase;
+    color: $color-text-secondary;
+  }
+
+  &__meta-value {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    font-variant-numeric: tabular-nums;
+    color: $color-text-primary;
+  }
+}

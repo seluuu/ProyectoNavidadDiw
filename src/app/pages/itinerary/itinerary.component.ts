@@ -7,6 +7,7 @@ import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { BadgeComponent, BadgeVariant } from '../../shared/components/badge/badge.component';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { SectionTitleComponent } from '../../shared/components/section-title/section-title.component';
+import { RouteStagesMapComponent } from './components/route-stages-map/route-stages-map.component';
 
 const SCHEDULE_SKELETON_COUNT = 5;
 
@@ -26,7 +27,13 @@ const KIND_BADGE_VARIANTS: Readonly<Record<ScheduleActivityKind, BadgeVariant>> 
  */
 @Component({
   selector: 'cm-itinerary',
-  imports: [AlertComponent, BadgeComponent, ButtonComponent, SectionTitleComponent],
+  imports: [
+    AlertComponent,
+    BadgeComponent,
+    ButtonComponent,
+    RouteStagesMapComponent,
+    SectionTitleComponent,
+  ],
   templateUrl: './itinerary.component.html',
   styleUrl: './itinerary.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -2,42 +2,80 @@
 @use 'mixins' as *;
 
 .registration {
-  padding-block: $space-7;
+  padding-block: $space-6;
+
+  @include respond-to(tablet) {
+    padding-block: $space-7;
+  }
 
   @include respond-to(desktop) {
     padding-block: $space-8;
   }
 
   &__container {
-    @include container;
+    @include container($container-narrow);
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  &__summary {
+    border-radius: $radius-md;
+    @include focus-ring($color-error);
+  }
+
+  &__summary-intro {
+    margin-bottom: $space-2;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+  }
+
+  &__summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding-inline-start: $space-4;
+    list-style: disc;
+  }
+
+  &__summary-item {
+    font-size: $font-size-sm;
+    color: $color-error;
+  }
+
+  &__summary-link {
+    padding: $space-1 $space-0;
+    text-align: left;
+    font-size: $font-size-sm;
+    line-height: $line-height-snug;
+    color: $color-error;
+    text-decoration: underline;
+    text-underline-offset: $space-1;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+
+    @include focus-ring($color-focus);
+
+    &:hover {
+      color: $color-burgundy-700;
+    }
+  }
+
+  &__summary-field {
+    font-weight: $font-weight-bold;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+
+  &__fieldset {
     display: flex;
     flex-direction: column;
     gap: $space-5;
-  }
-
-  &__eyebrow {
-    font-family: $font-mono;
-    font-size: $font-size-xs;
-    font-weight: $font-weight-semibold;
-    letter-spacing: $letter-spacing-wider;
-    text-transform: uppercase;
-    color: $color-text-accent;
-  }
-
-  &__title {
-    color: $color-brg-700;
-  }
-
-  &__lead {
-    max-width: $container-narrow;
-    font-size: $font-size-md;
-    color: $color-text-secondary;
-  }
-
-  &__panel {
-    display: flex;
-    flex-direction: column;
-    gap: $space-4;
     padding: $space-5;
     background-color: $color-bg-surface;
     border: $border-width-thin solid $color-border-accent;
@@ -49,18 +87,64 @@
     }
   }
 
-  &__panel-title {
-    font-size: $font-size-xl;
+  &__legend {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    float: left;
+    width: 100%;
+    padding-bottom: $space-3;
+    border-bottom: $border-width-thin solid $color-border-subtle;
+    font-family: $font-heading;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-snug;
     color: $color-brg-700;
   }
 
-  &__panel-text {
-    color: $color-text-secondary;
+  &__step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-1 $space-2;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-text-on-dark;
+    background-color: $color-brg-500;
+    border-radius: $radius-sm;
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+    clear: both;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-5;
+    }
+  }
+
+  &__field-full {
+    @include respond-to(tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__legal-fields {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    clear: both;
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: $space-3;
   }
 }

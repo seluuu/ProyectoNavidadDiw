@@ -1,0 +1,158 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.registration-confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  border-radius: $radius-md;
+  @include focus-ring($color-focus);
+
+  &__notice {
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+    color: $color-text-primary;
+  }
+
+  &__code {
+    font-family: $font-mono;
+    font-weight: $font-weight-bold;
+    color: $color-brg-700;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    @include respond-to(tablet) {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+  }
+
+  &__heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-snug;
+    color: $color-brg-700;
+  }
+
+  &__timestamp {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    line-height: $line-height-mono;
+    color: $color-text-secondary;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__sections {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-5;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-6;
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    padding: $space-4;
+    background-color: $color-bg-base;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-sm;
+  }
+
+  &__group-title {
+    padding-bottom: $space-2;
+    border-bottom: $border-width-thin solid $color-border-accent;
+    font-family: $font-heading;
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-snug;
+    color: $color-brg-700;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding-bottom: $space-2;
+    border-bottom: $border-width-thin solid $color-border-subtle;
+
+    &:last-child {
+      padding-bottom: $space-0;
+      border-bottom: 0;
+    }
+  }
+
+  &__term {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+    color: $color-text-secondary;
+  }
+
+  &__value {
+    font-size: $font-size-base;
+    line-height: $line-height-snug;
+    color: $color-text-primary;
+    overflow-wrap: anywhere;
+  }
+
+  &__value--mono {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    line-height: $line-height-mono;
+  }
+
+  &__meeting {
+    margin-top: $space-5;
+    padding: $space-3 $space-4;
+    background-color: $color-info-bg;
+    border-left: $border-width-thick solid $color-brg-500;
+    border-radius: $radius-sm;
+  }
+
+  &__meeting-text {
+    font-size: $font-size-sm;
+    line-height: $line-height-base;
+    color: $color-text-primary;
+  }
+
+  &__meeting-label {
+    font-weight: $font-weight-bold;
+    color: $color-brg-700;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+  }
+}

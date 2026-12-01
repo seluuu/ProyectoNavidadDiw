@@ -1,0 +1,154 @@
+<div
+  #confirmationRegion
+  class="registration-confirmation"
+  tabindex="-1"
+  aria-labelledby="registration-confirmation-heading"
+>
+  <cm-alert
+    variant="success"
+    role="status"
+    title="Solicitud de inscripción registrada correctamente"
+  >
+    <p class="registration-confirmation__notice">
+      Hemos generado el expediente provisional
+      <strong class="registration-confirmation__code">{{ submission().referenceCode }}</strong>
+      para el {{ event.name }} ({{ event.dateLabel }}). Se trata de una confirmación simulada sin
+      envío a servidor; conserva este código para las verificaciones administrativas del Parque
+      Cerrado.
+    </p>
+  </cm-alert>
+
+  <cm-card
+    variant="elevated"
+    tag="article"
+    padding="lg"
+    ariaLabelledBy="registration-confirmation-heading"
+  >
+    <div cardHeader class="registration-confirmation__header">
+      <div class="registration-confirmation__heading-group">
+        <h2 id="registration-confirmation-heading" class="registration-confirmation__title">
+          Resguardo de inscripción
+        </h2>
+        <p class="registration-confirmation__timestamp">
+          Registrado el {{ submission().submittedAtLabel }}
+        </p>
+      </div>
+
+      <div class="registration-confirmation__badges">
+        <cm-badge variant="primary" [isMono]="true">
+          Ref. {{ submission().referenceCode }}
+        </cm-badge>
+        <cm-badge variant="success">Preinscripción confirmada</cm-badge>
+        <cm-badge variant="leather">{{ categoryLabel() }}</cm-badge>
+      </div>
+    </div>
+
+    <div class="registration-confirmation__sections">
+      <section
+        class="registration-confirmation__group"
+        aria-labelledby="confirmation-participant-heading"
+      >
+        <h3 id="confirmation-participant-heading" class="registration-confirmation__group-title">
+          Datos del participante
+        </h3>
+
+        <dl class="registration-confirmation__list">
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Piloto titular</dt>
+            <dd class="registration-confirmation__value">
+              {{ submission().participant.fullName }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">DNI / NIE</dt>
+            <dd class="registration-confirmation__value registration-confirmation__value--mono">
+              {{ submission().participant.dni }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Correo electrónico</dt>
+            <dd class="registration-confirmation__value">
+              {{ submission().participant.email }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Teléfono</dt>
+            <dd class="registration-confirmation__value registration-confirmation__value--mono">
+              {{ submission().participant.phone }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Fecha de nacimiento</dt>
+            <dd class="registration-confirmation__value registration-confirmation__value--mono">
+              {{ formattedBirthDate() }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Acompañantes</dt>
+            <dd class="registration-confirmation__value">{{ companionsLabel() }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section
+        class="registration-confirmation__group"
+        aria-labelledby="confirmation-vehicle-heading"
+      >
+        <h3 id="confirmation-vehicle-heading" class="registration-confirmation__group-title">
+          Vehículo histórico inscrito
+        </h3>
+
+        <dl class="registration-confirmation__list">
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Automóvil</dt>
+            <dd class="registration-confirmation__value">
+              {{ submission().vehicle.brand }} {{ submission().vehicle.model }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Año de fabricación</dt>
+            <dd class="registration-confirmation__value registration-confirmation__value--mono">
+              {{ submission().vehicle.year }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Matrícula</dt>
+            <dd class="registration-confirmation__value registration-confirmation__value--mono">
+              {{ submission().vehicle.plate }}
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Categoría</dt>
+            <dd class="registration-confirmation__value">{{ categoryLabel() }}</dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Potencia declarada</dt>
+            <dd class="registration-confirmation__value registration-confirmation__value--mono">
+              {{ submission().vehicle.horsePower }} CV
+            </dd>
+          </div>
+          <div class="registration-confirmation__row">
+            <dt class="registration-confirmation__term">Breve historial</dt>
+            <dd class="registration-confirmation__value">{{ vehicleHistoryText() }}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="registration-confirmation__meeting">
+      <p class="registration-confirmation__meeting-text">
+        <strong class="registration-confirmation__meeting-label">Punto de encuentro:</strong>
+        {{ event.meetingPointName }} ({{ event.meetingPointAddress }}) ·
+        {{ event.gatheringTimeLabel }}.
+      </p>
+    </div>
+
+    <div cardFooter class="registration-confirmation__actions">
+      <cm-button type="button" variant="primary" (click)="onRequestNewRegistration()">
+        Realizar otra inscripción
+      </cm-button>
+      <cm-button variant="secondary" routerLink="/catalogo">Explorar catálogo</cm-button>
+      <cm-button variant="ghost" routerLink="/itinerario">Consultar itinerario</cm-button>
+    </div>
+  </cm-card>
+</div>

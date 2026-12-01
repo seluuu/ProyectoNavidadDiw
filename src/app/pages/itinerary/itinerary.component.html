@@ -95,6 +95,23 @@
       }
     </section>
 
+    @if (!isLoading() && !hasError() && stages().length > 0) {
+      <section class="itinerary__route" aria-labelledby="itinerary-route-heading">
+        <cm-section-title
+          eyebrow="Cartografía oficial · Sierra de Guadarrama"
+          title="Mapa de etapas del recorrido"
+          subtitle="Trazado circular numerado con tramos de regularidad y enlace, acompañado de su alternativa textual completa."
+          headingLevel="h2"
+          headingId="itinerary-route-heading"
+        />
+
+        <cm-route-stages-map
+          [stages]="stages()"
+          [totalDistanceKm]="totalDistanceKm() || event.totalDistanceKm"
+        />
+      </section>
+    }
+
     <div class="itinerary__actions">
       <cm-button variant="primary" routerLink="/inscripcion">Reservar dorsal</cm-button>
       <cm-button variant="ghost" routerLink="/catalogo">Explorar vehículos</cm-button>

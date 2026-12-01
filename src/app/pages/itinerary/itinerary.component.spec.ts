@@ -28,7 +28,20 @@ const TEST_ITINERARY: ItineraryData = {
       kind: 'ceremony',
     },
   ],
-  stages: [],
+  stages: [
+    {
+      id: 'stage-1',
+      order: 1,
+      name: 'Tramo Real',
+      origin: 'Segovia',
+      destination: 'La Granja',
+      estimatedTime: '10:30 – 11:05',
+      distanceKm: 24,
+      type: 'transit',
+      altitudeMaxM: 1190,
+      highlights: 'Salida neutralizada.',
+    },
+  ],
 };
 
 describe('ItineraryComponent', () => {
@@ -63,6 +76,8 @@ describe('ItineraryComponent', () => {
     expect(host.querySelector('time[datetime="2026-12-19T08:30"]')).toBeTruthy();
     expect(host.textContent).toContain('Recepción de participantes');
     expect(host.textContent).toContain('Entrega de trofeos');
+    expect(host.querySelector('cm-route-stages-map svg[role="img"]')).toBeTruthy();
+    expect(host.querySelectorAll('ol.route-map__stage-list > li').length).toBe(1);
   });
 
   it('should show error alert on failure and retry cleanly', async () => {
