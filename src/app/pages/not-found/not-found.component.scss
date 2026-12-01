@@ -1,1 +1,116 @@
-// Estilos de la página 404 (pendiente de maquetación en fases posteriores).
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.not-found {
+  padding-block: $space-7;
+
+  @include respond-to(tablet) {
+    padding-block: $space-8;
+  }
+
+  @include respond-to(desktop) {
+    padding-block: $space-9;
+  }
+
+  &__container {
+    @include container($container-narrow);
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    width: 100%;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-5;
+
+    @include respond-to(tablet) {
+      flex-direction: row;
+      align-items: center;
+      gap: $space-6;
+    }
+  }
+
+  &__plaque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: $space-9;
+    padding: $space-4 $space-5;
+    background-color: $color-bg-dark;
+    border: $border-width-medium solid $color-border-accent;
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+    text-align: center;
+  }
+
+  &__plaque-label {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-wider;
+    text-transform: uppercase;
+    color: $color-leather-300;
+  }
+
+  &__plaque-number {
+    font-family: $font-mono;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-text-on-dark;
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__title {
+    color: $color-brg-700;
+  }
+
+  &__description {
+    font-size: $font-size-md;
+    color: $color-text-secondary;
+  }
+
+  &__path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-2 $space-3;
+    background-color: $color-bg-base;
+    border-left: $border-width-thick solid $color-burgundy-500;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+  }
+
+  &__path-label {
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+  }
+
+  &__path-value {
+    color: $color-burgundy-700;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+  }
+}

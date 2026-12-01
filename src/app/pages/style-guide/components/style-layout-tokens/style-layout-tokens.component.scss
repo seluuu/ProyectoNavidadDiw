@@ -1,0 +1,223 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.style-layout {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__heading {
+    font-size: $font-size-lg;
+    color: $color-brg-700;
+  }
+
+  &__spacing-list {
+    display: flex;
+    flex-direction: column;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+  }
+
+  &__spacing-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-3 $space-4;
+    border-bottom: $border-width-thin solid $color-border-subtle;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @include respond-to(tablet) {
+      grid-template-columns: minmax($space-9, 1.2fr) minmax($space-9, 0.8fr) 1.5fr;
+      gap: $space-4;
+    }
+  }
+
+  &__spacing-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $space-2;
+  }
+
+  &__token {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-brg-700;
+  }
+
+  &__measure {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text-accent;
+  }
+
+  &__bar-track {
+    display: flex;
+    align-items: center;
+    min-height: $space-4;
+  }
+
+  &__bar {
+    display: inline-block;
+    height: $space-3;
+    background-color: $color-brg-500;
+    border-radius: $radius-sm;
+  }
+
+  &__bar--1 {
+    width: $space-1;
+  }
+
+  &__bar--2 {
+    width: $space-2;
+  }
+
+  &__bar--3 {
+    width: $space-3;
+  }
+
+  &__bar--4 {
+    width: $space-4;
+  }
+
+  &__bar--5 {
+    width: $space-5;
+  }
+
+  &__bar--6 {
+    width: $space-6;
+  }
+
+  &__bar--7 {
+    width: $space-7;
+  }
+
+  &__bar--8 {
+    width: $space-8;
+  }
+
+  &__bar--9 {
+    width: $space-9;
+  }
+
+  &__usage {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  &__elevation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__sample-box {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-5;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-accent;
+  }
+
+  &__sample-box--radius-sm {
+    border-radius: $radius-sm;
+  }
+
+  &__sample-box--radius-md {
+    border-radius: $radius-md;
+  }
+
+  &__sample-box--shadow-card {
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+  }
+
+  &__sample-box--shadow-elevated {
+    border-radius: $radius-md;
+    box-shadow: $shadow-elevated;
+  }
+
+  &__bp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  &__bp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__bp-card {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-5;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-subtle;
+    border-top: $border-width-thick solid $color-border-accent;
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+  }
+
+  &__bp-card--mobile {
+    border-top-color: $color-brg-500;
+  }
+
+  &__bp-card--tablet {
+    @include respond-to(tablet) {
+      border-top-color: $color-brg-500;
+    }
+  }
+
+  &__bp-card--desktop {
+    @include respond-to(desktop) {
+      border-top-color: $color-brg-500;
+    }
+  }
+
+  &__bp-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+
+  &__bp-query {
+    font-size: $font-size-xs;
+    color: $color-brg-700;
+  }
+}

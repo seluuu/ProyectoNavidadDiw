@@ -1,0 +1,196 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.style-palette {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__group-title {
+    font-size: $font-size-lg;
+    color: $color-brg-700;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+  }
+
+  &__swatch {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    min-height: $space-8;
+    padding: $space-3;
+    border-bottom: $border-width-thin solid $color-border-subtle;
+  }
+
+  &__swatch--brg-700 {
+    background-color: $color-brg-700;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--brg-500 {
+    background-color: $color-brg-500;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--brg-300 {
+    background-color: $color-brg-300;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--burgundy-700 {
+    background-color: $color-burgundy-700;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--burgundy-500 {
+    background-color: $color-burgundy-500;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--burgundy-300 {
+    background-color: $color-burgundy-300;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--leather-700 {
+    background-color: $color-leather-700;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--leather-500 {
+    background-color: $color-leather-500;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--leather-300 {
+    background-color: $color-leather-300;
+    color: $color-brg-700;
+  }
+
+  &__swatch--cream-100 {
+    background-color: $color-cream-100;
+    color: $color-ink-900;
+  }
+
+  &__swatch--cream-300 {
+    background-color: $color-cream-300;
+    color: $color-ink-900;
+  }
+
+  &__swatch--white {
+    background-color: $color-white;
+    color: $color-ink-900;
+  }
+
+  &__swatch--ink-900 {
+    background-color: $color-ink-900;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--ink-700 {
+    background-color: $color-ink-700;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--chrome-100 {
+    background-color: $color-chrome-100;
+    color: $color-ink-900;
+  }
+
+  &__swatch--chrome-300 {
+    background-color: $color-chrome-300;
+    color: $color-ink-900;
+  }
+
+  &__swatch--chrome-500 {
+    background-color: $color-chrome-500;
+    color: $color-ink-900;
+  }
+
+  &__swatch--success {
+    background-color: $color-success;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--warning {
+    background-color: $color-warning;
+    color: $color-text-on-dark;
+  }
+
+  &__swatch--error {
+    background-color: $color-error;
+    color: $color-text-on-dark;
+  }
+
+  &__hex {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: $letter-spacing-wide;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-4;
+  }
+
+  &__meta-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+
+  &__token {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-brg-700;
+  }
+
+  &__contrast {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text-accent;
+  }
+
+  &__usage {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}

@@ -1,3 +1,41 @@
-<section class="not-found">
-  <h1>Página no encontrada</h1>
+<section class="not-found" aria-labelledby="not-found-heading">
+  <div class="not-found__container">
+    <cm-card variant="elevated" tag="article" padding="lg" ariaLabelledBy="not-found-heading">
+      <div cardHeader class="not-found__header">
+        <cm-badge variant="secondary" [isMono]="true">Error 404 · Fuera de tramo</cm-badge>
+        <cm-badge variant="leather">{{ event.shortName }}</cm-badge>
+      </div>
+
+      <div class="not-found__body">
+        <div class="not-found__plaque" aria-hidden="true">
+          <span class="not-found__plaque-label">Control de paso</span>
+          <span class="not-found__plaque-number">404</span>
+        </div>
+
+        <div class="not-found__copy">
+          <h1 id="not-found-heading" class="not-found__title">
+            Ruta no encontrada en el libro de ruta
+          </h1>
+          <p class="not-found__description">
+            La dirección solicitada no corresponde a ninguna etapa ni sección oficial del
+            {{ event.name }}. Utiliza los accesos siguientes para retomar el recorrido.
+          </p>
+
+          @if (requestedPath && requestedPath !== '/') {
+            <p class="not-found__path" role="status">
+              <span class="not-found__path-label">Ruta consultada:</span>
+              <code class="not-found__path-value">{{ requestedPath }}</code>
+            </p>
+          }
+        </div>
+      </div>
+
+      <div cardFooter class="not-found__actions">
+        <cm-button variant="primary" size="lg" routerLink="/">Volver a la portada</cm-button>
+        <cm-button variant="secondary" routerLink="/catalogo">Explorar catálogo</cm-button>
+        <cm-button variant="ghost" routerLink="/itinerario">Consultar itinerario</cm-button>
+        <cm-button variant="ghost" routerLink="/inscripcion">Ir a inscripción</cm-button>
+      </div>
+    </cm-card>
+  </div>
 </section>

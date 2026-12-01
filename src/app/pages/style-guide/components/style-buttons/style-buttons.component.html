@@ -1,0 +1,57 @@
+<div class="style-buttons">
+  <div class="style-buttons__block">
+    <h3 class="style-buttons__heading">Matriz de variantes × estados</h3>
+
+    <div class="style-buttons__matrix">
+      @for (row of variantRows; track row.variant) {
+        <div class="style-buttons__variant-row">
+          <div class="style-buttons__variant-head">
+            <span class="style-buttons__variant-name">{{ row.label }}</span>
+            <code class="style-buttons__token">.{{ row.className }}</code>
+          </div>
+
+          <ul class="style-buttons__states">
+            @for (col of stateColumns; track col.id) {
+              <li class="style-buttons__state-cell">
+                <span class="style-buttons__state-label">{{ col.label }}</span>
+                <cm-button
+                  [variant]="row.variant"
+                  [statePreview]="col.preview"
+                  [isDisabled]="col.isDisabled"
+                >
+                  {{ row.label }}
+                </cm-button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="style-buttons__extras">
+    <div class="style-buttons__panel">
+      <h3 class="style-buttons__heading">Escala de tamaños</h3>
+      <ul class="style-buttons__sizes">
+        @for (item of sizeDemos; track item.size) {
+          <li class="style-buttons__size-item">
+            <cm-button variant="primary" [size]="item.size">{{ item.label }}</cm-button>
+            <span class="style-buttons__hint">{{ item.tokenHint }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="style-buttons__panel style-buttons__panel--dark">
+      <h3 class="style-buttons__heading style-buttons__heading--dark">
+        Variantes sobre fondo oscuro ($color-brg-700)
+      </h3>
+      <div class="style-buttons__dark-row">
+        <cm-button variant="primary" surface="dark">Primario</cm-button>
+        <cm-button variant="secondary" surface="dark">Secundario</cm-button>
+        <cm-button variant="ghost" surface="dark">Ghost</cm-button>
+        <cm-button variant="ghost" surface="dark" statePreview="focus">Focus oscuro</cm-button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,252 @@
+<div class="style-components">
+  <div class="style-components__block">
+    <h3 class="style-components__heading">Tarjetas (<code>cm-card</code>)</h3>
+    <div class="style-components__cards">
+      <cm-card variant="surface" tag="article" ariaLabelledBy="sg-card-surface">
+        <div cardHeader class="style-components__card-head">
+          <cm-badge variant="leather" size="sm">Surface</cm-badge>
+          <cm-badge variant="neutral" size="sm" [isMono]="true">1963</cm-badge>
+        </div>
+        <h4 id="sg-card-surface" class="style-components__card-title">Tarjeta base en crema</h4>
+        <p class="style-components__card-text">
+          Superficie <code>$color-bg-surface</code> con borde sutil y sombra editorial para bloques
+          secundarios y fichas de catálogo.
+        </p>
+        <div cardFooter>
+          <cm-button variant="ghost" size="sm" routerLink="/catalogo">Ver catálogo</cm-button>
+        </div>
+      </cm-card>
+
+      <cm-card variant="elevated" tag="article" ariaLabelledBy="sg-card-elevated">
+        <div cardHeader class="style-components__card-head">
+          <cm-badge variant="primary" size="sm">Elevated</cm-badge>
+          <cm-badge variant="success" size="sm">Verificada</cm-badge>
+        </div>
+        <h4 id="sg-card-elevated" class="style-components__card-title">Tarjeta elevada</h4>
+        <p class="style-components__card-text">
+          Fondo <code>$color-bg-elevated</code> con mayor contraste y sombra pronunciada para
+          resguardos de inscripción y paneles destacados.
+        </p>
+        <div cardFooter>
+          <cm-button variant="primary" size="sm" routerLink="/inscripcion"
+            >Ir a inscripción</cm-button
+          >
+        </div>
+      </cm-card>
+
+      <cm-card
+        variant="featured"
+        tag="article"
+        [isInteractive]="true"
+        ariaLabelledBy="sg-card-featured"
+      >
+        <div cardHeader class="style-components__card-head">
+          <cm-badge variant="secondary" size="sm">Featured</cm-badge>
+          <cm-badge variant="primary" size="sm" [isMono]="true">265 CV</cm-badge>
+        </div>
+        <h4 id="sg-card-featured" class="style-components__card-title">
+          Tarjeta destacada interactiva
+        </h4>
+        <p class="style-components__card-text">
+          Filete superior verde carreras y realce en hover respetando
+          <code>prefers-reduced-motion</code>.
+        </p>
+        <div cardFooter>
+          <cm-button variant="secondary" size="sm" routerLink="/itinerario">Ver etapas</cm-button>
+        </div>
+      </cm-card>
+    </div>
+  </div>
+
+  <div class="style-components__block">
+    <h3 class="style-components__heading">
+      Insignias (<code>cm-badge</code>) y cabecera de sección (<code>cm-section-title</code>)
+    </h3>
+    <div class="style-components__surface">
+      <ul class="style-components__badges">
+        @for (badge of badgeDemos; track badge.label) {
+          <li>
+            <cm-badge [variant]="badge.variant" [isMono]="badge.isMono ?? false">
+              {{ badge.label }}
+            </cm-badge>
+          </li>
+        }
+        <li>
+          <cm-badge variant="leather" size="sm" [isMono]="true">Tamaño SM · 168 KM</cm-badge>
+        </li>
+      </ul>
+
+      <div class="style-components__section-preview">
+        <cm-section-title
+          eyebrow="Filete cuero y cromo · Ejemplo en vivo"
+          title="Encabezado de sección estándar"
+          subtitle="Acompaña cada bloque principal con jerarquía tipográfica coherente y filete decorativo."
+          headingLevel="h4"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="style-components__block">
+    <h3 class="style-components__heading">
+      Campos de formulario (<code>cm-form-field</code> y <code>[cmFormControl]</code>)
+    </h3>
+    <div class="style-components__forms">
+      <cm-form-field
+        label="Estado normal"
+        controlId="sg-input-default"
+        hint="Borde cuero envejecido con altura táctil mínima de 44px."
+      >
+        <input cmFormControl type="text" value="Jaguar E-Type Serie 1" />
+      </cm-form-field>
+
+      <cm-form-field
+        label="Estado foco (:focus-visible)"
+        controlId="sg-input-focus"
+        hint="Anillo de foco 3px en verde carreras (10.32:1 sobre crema)."
+        statePreview="focus"
+      >
+        <input cmFormControl type="text" value="H 1963 BCM" />
+      </cm-form-field>
+
+      <cm-form-field
+        label="Estado error"
+        controlId="sg-input-error"
+        [isRequired]="true"
+        errorMessage="La letra de control del DNI no coincide con el número indicado."
+      >
+        <input cmFormControl type="text" value="12345678A" />
+      </cm-form-field>
+
+      <cm-form-field
+        label="Estado éxito"
+        controlId="sg-input-success"
+        successMessage="Matrícula histórica verificada correctamente."
+      >
+        <input cmFormControl type="text" value="H 1963 BCM" />
+      </cm-form-field>
+
+      <cm-form-field
+        label="Estado deshabilitado"
+        controlId="sg-input-disabled"
+        hint="Control bloqueado cuando la asignación es automática."
+        [isDisabled]="true"
+      >
+        <input cmFormControl type="text" value="Dorsal asignado por organización" disabled />
+      </cm-form-field>
+
+      <cm-form-field label="Selector nativo (select)" controlId="sg-select-category">
+        <select cmFormControl>
+          <option value="sports">Deportivos (1950–1985)</option>
+          <option value="pre-war">Pre-guerra (1900–1945)</option>
+          <option value="luxury">Gran Turismo y Lujo</option>
+        </select>
+      </cm-form-field>
+
+      <cm-form-field
+        class="style-components__field-full"
+        label="Área de texto (textarea)"
+        controlId="sg-textarea-history"
+        characterCount="62 / 500"
+      >
+        <textarea cmFormControl rows="3">
+Restauración documentada con certificado FIVA y motor original.</textarea>
+      </cm-form-field>
+
+      <cm-form-field
+        layout="choice"
+        controlId="sg-checkbox-rules"
+        label="Casilla de verificación (checkbox) marcada por defecto"
+      >
+        <input cmFormControl type="checkbox" checked />
+      </cm-form-field>
+
+      <cm-form-field
+        layout="group"
+        groupRole="radiogroup"
+        controlId="sg-radio-group"
+        label="Selector único (radio)"
+      >
+        <cm-form-field layout="choice" controlId="sg-radio-reg" label="Modalidad regularidad">
+          <input cmFormControl type="radio" name="sg-modality" checked />
+        </cm-form-field>
+        <cm-form-field layout="choice" controlId="sg-radio-tour" label="Modalidad concentración">
+          <input cmFormControl type="radio" name="sg-modality" />
+        </cm-form-field>
+      </cm-form-field>
+    </div>
+  </div>
+
+  <div class="style-components__block">
+    <h3 class="style-components__heading">Alertas accesibles (<code>cm-alert</code>)</h3>
+    <div class="style-components__alerts">
+      <cm-alert variant="info" role="none" title="Información del Parque Cerrado">
+        Las verificaciones administrativas abren a las 08:30 h en la Plaza Mayor de Segovia.
+      </cm-alert>
+      <cm-alert variant="success" role="none" title="Confirmación registrada">
+        Los datos del vehículo cumplen el reglamento de regularidad histórica.
+      </cm-alert>
+      <cm-alert variant="warning" role="none" title="Aviso meteorológico en puerto">
+        Se recomienda revisar neumáticos y alumbrado antes del ascenso a Navacerrada.
+      </cm-alert>
+      @if (isDismissibleAlertVisible()) {
+        <cm-alert
+          variant="error"
+          role="none"
+          title="Error descartable (interactivo)"
+          [isDismissible]="true"
+          dismissLabel="Cerrar alerta de ejemplo"
+          (dismissed)="onDismissAlert()"
+        >
+          No se pudo verificar el expediente. Pulsa el botón × para probar el cierre accesible.
+        </cm-alert>
+      } @else {
+        <div class="style-components__restore">
+          <cm-button type="button" variant="ghost" size="sm" (click)="onRestoreAlert()">
+            Restaurar alerta descartable
+          </cm-button>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="style-components__block">
+    <h3 class="style-components__heading">Enlaces de navegación (<code>nav-link</code>)</h3>
+    <div
+      class="style-components__nav-bar"
+      role="group"
+      aria-label="Muestra visual de estados de navegación principal"
+    >
+      <ul class="style-components__nav-list">
+        <li>
+          <a class="style-components__nav-link" routerLink="/">Enlace base</a>
+        </li>
+        <li>
+          <a
+            class="style-components__nav-link style-components__nav-link--hover"
+            routerLink="/catalogo"
+          >
+            Estado hover
+          </a>
+        </li>
+        <li>
+          <a
+            class="style-components__nav-link style-components__nav-link--focus"
+            routerLink="/itinerario"
+          >
+            Focus-visible
+          </a>
+        </li>
+        <li>
+          <a
+            class="style-components__nav-link style-components__nav-link--active"
+            routerLink="/guia-estilo"
+            aria-current="page"
+          >
+            Activo (actual)
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

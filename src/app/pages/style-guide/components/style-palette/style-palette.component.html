@@ -1,0 +1,31 @@
+<div class="style-palette">
+  @for (group of paletteGroups; track group.id) {
+    <div class="style-palette__group">
+      <h3 class="style-palette__group-title">{{ group.title }}</h3>
+
+      <ul class="style-palette__grid">
+        @for (swatch of group.swatches; track swatch.key) {
+          <li class="style-palette__item">
+            <div class="style-palette__card">
+              <div [class]="getSwatchClass(swatch.key)">
+                <span class="style-palette__hex">{{ swatch.hex }}</span>
+              </div>
+
+              <div class="style-palette__meta">
+                <div class="style-palette__meta-head">
+                  <code class="style-palette__token">{{ swatch.token }}</code>
+                  <cm-badge variant="primary" size="sm" [isMono]="true">
+                    {{ swatch.wcagLevel }} · {{ swatch.contrastRatio }}
+                  </cm-badge>
+                </div>
+
+                <p class="style-palette__contrast">Contraste {{ swatch.contrastReference }}</p>
+                <p class="style-palette__usage">{{ swatch.usage }}</p>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

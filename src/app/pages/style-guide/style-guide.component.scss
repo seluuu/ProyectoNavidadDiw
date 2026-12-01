@@ -2,7 +2,11 @@
 @use 'mixins' as *;
 
 .style-guide {
-  padding-block: $space-7;
+  padding-block: $space-6;
+
+  @include respond-to(tablet) {
+    padding-block: $space-7;
+  }
 
   @include respond-to(desktop) {
     padding-block: $space-8;
@@ -12,56 +16,65 @@
     @include container;
     display: flex;
     flex-direction: column;
-    gap: $space-5;
+    gap: $space-7;
   }
 
-  &__eyebrow {
-    font-family: $font-mono;
-    font-size: $font-size-xs;
-    font-weight: $font-weight-semibold;
-    letter-spacing: $letter-spacing-wider;
-    text-transform: uppercase;
-    color: $color-text-accent;
-  }
-
-  &__title {
-    color: $color-brg-700;
-  }
-
-  &__lead {
-    max-width: $container-narrow;
-    font-size: $font-size-md;
-    color: $color-text-secondary;
-  }
-
-  &__panel {
-    display: flex;
-    flex-direction: column;
-    gap: $space-4;
-    padding: $space-5;
+  &__toc-wrap {
+    padding: $space-4;
     background-color: $color-bg-surface;
     border: $border-width-thin solid $color-border-accent;
     border-radius: $radius-md;
     box-shadow: $shadow-card;
+  }
+
+  &__toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
 
     @include respond-to(tablet) {
-      padding: $space-6;
+      gap: $space-3;
     }
   }
 
-  &__panel-title {
-    font-size: $font-size-xl;
-    color: $color-brg-700;
-  }
-
-  &__panel-text {
-    color: $color-text-secondary;
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
+  &__toc-link {
+    display: inline-flex;
     align-items: center;
-    gap: $space-3;
+    gap: $space-2;
+    min-height: $control-min-height;
+    padding: $space-2 $space-3;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    text-decoration: none;
+    color: $color-brg-700;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-sm;
+    transition:
+      background-color $transition-fast,
+      border-color $transition-fast,
+      color $transition-fast;
+
+    &:hover {
+      background-color: $color-brg-500;
+      border-color: $color-brg-500;
+      color: $color-text-on-dark;
+    }
+
+    @include focus-ring($color-focus);
+  }
+
+  &__toc-num {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+    padding-top: $space-6;
+    border-top: $border-width-thin solid $color-border-subtle;
   }
 }

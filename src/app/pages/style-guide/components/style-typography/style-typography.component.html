@@ -1,0 +1,61 @@
+<div class="style-typography">
+  <div class="style-typography__block">
+    <h3 class="style-typography__heading">Familias tipográficas</h3>
+    <ul class="style-typography__families">
+      @for (family of fontFamilies; track family.key) {
+        <li class="style-typography__family-card">
+          <div class="style-typography__family-head">
+            <code class="style-typography__token">{{ family.token }}</code>
+            <cm-badge variant="leather" size="sm">{{ family.name }}</cm-badge>
+          </div>
+          <p [class]="getFamilySampleClass(family.key)">{{ family.sample }}</p>
+          <p class="style-typography__family-meta">
+            <strong>Fallback:</strong> <code>{{ family.fallback }}</code> · {{ family.role }}
+          </p>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="style-typography__block">
+    <h3 class="style-typography__heading">Jerarquía y estilos de texto</h3>
+    <ul class="style-typography__scale">
+      @for (item of typographyScale; track item.key) {
+        <li class="style-typography__scale-row">
+          <div class="style-typography__scale-meta">
+            <cm-badge variant="primary" size="sm" [isMono]="true">{{ item.tagLabel }}</cm-badge>
+            <span class="style-typography__spec">{{ item.sizeSpec }}</span>
+          </div>
+
+          @if (item.key === 'small') {
+            <p class="style-typography__sample-wrap">
+              <small [class]="getScaleSampleClass(item.key)">{{ item.sample }}</small>
+            </p>
+          } @else if (item.key === 'mono') {
+            <p class="style-typography__sample-wrap">
+              <code [class]="getScaleSampleClass(item.key)">{{ item.sample }}</code>
+            </p>
+          } @else {
+            <p [class]="getScaleSampleClass(item.key)">{{ item.sample }}</p>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="style-typography__block">
+    <h3 class="style-typography__heading">Enlaces de texto y citas</h3>
+    <div class="style-typography__prose">
+      <p class="style-typography__prose-text">
+        Los enlaces integrados en párrafos utilizan verde carreras con subrayado accesible y pasan a
+        burdeos en hover, como el acceso al
+        <a routerLink="/catalogo">catálogo oficial de vehículos clásicos</a> o la consulta del
+        <a routerLink="/itinerario">itinerario por la Sierra de Guadarrama</a>.
+      </p>
+      <blockquote class="style-typography__quote">
+        «La regularidad histórica premia la precisión mecánica, el respeto al reglamento y la
+        conservación fiel del patrimonio automovilístico.»
+      </blockquote>
+    </div>
+  </div>
+</div>

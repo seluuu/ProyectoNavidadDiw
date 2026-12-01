@@ -1,0 +1,67 @@
+<div class="style-layout">
+  <div class="style-layout__block">
+    <h3 class="style-layout__heading">Escala de espaciados</h3>
+    <ul class="style-layout__spacing-list">
+      @for (item of spacingScale; track item.key) {
+        <li class="style-layout__spacing-row">
+          <div class="style-layout__spacing-info">
+            <code class="style-layout__token">{{ item.token }}</code>
+            <span class="style-layout__measure">{{ item.remValue }} · {{ item.pxValue }}</span>
+          </div>
+
+          <div class="style-layout__bar-track" aria-hidden="true">
+            <span [class]="getSpaceBarClass(item.key)"></span>
+          </div>
+
+          <span class="style-layout__usage">{{ item.usage }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="style-layout__block">
+    <h3 class="style-layout__heading">Radios sobrios y sombras editoriales</h3>
+    <div class="style-layout__elevation-grid">
+      <div class="style-layout__sample-box style-layout__sample-box--radius-sm">
+        <code class="style-layout__token">$radius-sm</code>
+        <span class="style-layout__measure">2px · Botones, badges e inputs</span>
+      </div>
+      <div class="style-layout__sample-box style-layout__sample-box--radius-md">
+        <code class="style-layout__token">$radius-md</code>
+        <span class="style-layout__measure">4px · Tarjetas y paneles</span>
+      </div>
+      <div class="style-layout__sample-box style-layout__sample-box--shadow-card">
+        <code class="style-layout__token">$shadow-card</code>
+        <span class="style-layout__measure">Elevación base en reposo</span>
+      </div>
+      <div class="style-layout__sample-box style-layout__sample-box--shadow-elevated">
+        <code class="style-layout__token">$shadow-elevated</code>
+        <span class="style-layout__measure">Elevación destacada / hover</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="style-layout__block">
+    <div class="style-layout__bp-header">
+      <h3 class="style-layout__heading">Breakpoints mobile-first y contenedores</h3>
+      <cm-badge variant="primary" size="sm" [isMono]="true">
+        $container-max: 1200px · $container-narrow: 840px
+      </cm-badge>
+    </div>
+
+    <ul class="style-layout__bp-grid">
+      @for (bp of breakpoints; track bp.id) {
+        <li [class]="getBreakpointCardClass(bp.id)">
+          <div class="style-layout__bp-top">
+            <code class="style-layout__token">{{ bp.token }}</code>
+            <cm-badge variant="leather" size="sm" [isMono]="true">{{ bp.widthLabel }}</cm-badge>
+          </div>
+          <p class="style-layout__bp-query">
+            <code>{{ bp.mediaQuery }}</code>
+          </p>
+          <p class="style-layout__usage">{{ bp.layoutSummary }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</div>

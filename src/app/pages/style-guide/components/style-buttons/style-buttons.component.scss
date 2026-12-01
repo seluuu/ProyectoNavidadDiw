@@ -1,0 +1,153 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.style-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__heading {
+    font-size: $font-size-lg;
+    color: $color-brg-700;
+  }
+
+  &__heading--dark {
+    color: $color-text-on-dark;
+  }
+
+  &__matrix {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__variant-row {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    padding: $space-5;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+  }
+
+  &__variant-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    padding-bottom: $space-3;
+    border-bottom: $border-width-thin solid $color-border-subtle;
+  }
+
+  &__variant-name {
+    font-family: $font-heading;
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+    color: $color-brg-700;
+  }
+
+  &__token {
+    font-size: $font-size-xs;
+    color: $color-text-accent;
+  }
+
+  &__states {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  &__state-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-2;
+    padding: $space-3;
+    background-color: $color-bg-base;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-sm;
+  }
+
+  &__state-label {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wide;
+    color: $color-text-secondary;
+  }
+
+  &__extras {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    padding: $space-5;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-subtle;
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+  }
+
+  &__panel--dark {
+    background-color: $color-bg-dark;
+    border-color: $color-border-accent;
+  }
+
+  &__sizes {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__size-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+
+  &__hint {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+
+  &__dark-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+  }
+}
