@@ -1,24 +1,151 @@
-<section class="home">
-  <div class="home__container">
-    <p class="home__eyebrow">I Edición · Asociación Classic Motor Club</p>
-    <h1 class="home__title">I Rally &amp; Concentración Histórica Classic Motor</h1>
-    <p class="home__lead">
-      Plataforma oficial del encuentro de regularidad clásica y exposición de vehículos históricos.
-      Esta portada alojará el banner principal, la selección de vehículos destacados y el mapa del
-      punto de encuentro.
-    </p>
+<section class="home-hero" aria-labelledby="home-hero-heading">
+  <img
+    class="home-hero__image"
+    [src]="event.heroImage"
+    [alt]="event.heroImageAlt"
+    width="1280"
+    height="720"
+    fetchpriority="high"
+  />
+  <div class="home-hero__overlay" aria-hidden="true"></div>
 
-    <article class="home__panel">
-      <h2 class="home__panel-title">Accesos rápidos del evento</h2>
-      <p class="home__panel-text">
-        Navega por las secciones oficiales ya enlazadas desde el menú principal o accede
-        directamente al catálogo y al formulario de inscripción.
+  <div class="home-hero__container">
+    <div class="home-hero__content">
+      <cm-badge variant="leather" [isMono]="true">{{ event.edition }}</cm-badge>
+      <h1 id="home-hero-heading" class="home-hero__title">{{ event.name }}</h1>
+      <p class="home-hero__lead">
+        Encuentro oficial de regularidad clásica y concentración de patrimonio automovilístico
+        organizado por la {{ event.club }}. Elegancia mecánica, cronometraje de época y cinco etapas
+        por la sierra segoviana.
       </p>
-      <div class="home__actions">
-        <cm-button variant="primary" routerLink="/inscripcion">Inscribir vehículo</cm-button>
-        <cm-button variant="secondary" routerLink="/catalogo">Ver catálogo</cm-button>
-        <cm-button variant="ghost" routerLink="/itinerario">Consultar itinerario</cm-button>
+
+      <dl class="home-hero__facts">
+        <div class="home-hero__fact">
+          <dt class="home-hero__fact-label">Fecha</dt>
+          <dd class="home-hero__fact-value">
+            <time [attr.datetime]="event.dateIso">{{ event.dateLabel }}</time>
+          </dd>
+        </div>
+        <div class="home-hero__fact">
+          <dt class="home-hero__fact-label">Salida</dt>
+          <dd class="home-hero__fact-value">{{ event.meetingPointName }}</dd>
+        </div>
+        <div class="home-hero__fact">
+          <dt class="home-hero__fact-label">Recorrido</dt>
+          <dd class="home-hero__fact-value">
+            {{ event.totalDistanceKm }} km · {{ event.stagesCount }} etapas
+          </dd>
+        </div>
+        <div class="home-hero__fact">
+          <dt class="home-hero__fact-label">Categorías</dt>
+          <dd class="home-hero__fact-value">Clásicos {{ event.eligibleYears }}</dd>
+        </div>
+      </dl>
+
+      <div class="home-hero__actions">
+        <cm-button variant="primary" size="lg" surface="dark" routerLink="/inscripcion">
+          Inscríbete
+        </cm-button>
+        <cm-button variant="ghost" size="lg" surface="dark" routerLink="/catalogo">
+          Explorar catálogo
+        </cm-button>
       </div>
-    </article>
+    </div>
+  </div>
+</section>
+
+<section class="home-featured" aria-labelledby="home-featured-heading">
+  <div class="home-featured__container">
+    <cm-section-title
+      eyebrow="Selección oficial · Parque Cerrado"
+      title="Vehículos destacados"
+      subtitle="Cuatro automóviles emblemáticos que encabezan la parrilla de salida de la edición inaugural."
+      headingLevel="h2"
+      headingId="home-featured-heading"
+    />
+
+    @if (isLoading()) {
+      <div class="home-featured__status" role="status" aria-live="polite" aria-busy="true">
+        <p class="home-featured__status-text">Cargando vehículos destacados...</p>
+        <div class="home-featured__grid" aria-hidden="true">
+          @for (slot of skeletonSlots; track slot) {
+            <div class="home-featured__skeleton"></div>
+          }
+        </div>
+      </div>
+    } @else if (hasError()) {
+      <div class="home-featured__status">
+        <cm-alert variant="error" title="No se pudieron cargar los vehículos destacados">
+          <p>{{ errorMessage() }}</p>
+        </cm-alert>
+        <div>
+          <cm-button variant="primary" (click)="onRetryLoad()">Reintentar carga</cm-button>
+        </div>
+      </div>
+    } @else {
+      <div class="home-featured__grid">
+        @for (vehicle of featuredVehicles(); track vehicle.id) {
+          <cm-vehicle-card [vehicle]="vehicle" />
+        }
+      </div>
+
+      <div class="home-featured__actions">
+        <cm-button variant="secondary" routerLink="/catalogo">Ver catálogo completo</cm-button>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="home-location" aria-labelledby="home-location-heading">
+  <div class="home-location__container">
+    <cm-section-title
+      eyebrow="Localización y acreditaciones"
+      title="Punto de encuentro"
+      subtitle="Recepción de dorsales, verificaciones técnicas y arco de salida en el casco histórico de Segovia."
+      headingLevel="h2"
+      headingId="home-location-heading"
+    />
+
+    <div class="home-location__grid">
+      <cm-meeting-point-map />
+
+      <cm-card tag="div" variant="elevated" padding="lg">
+        <dl class="home-location__details">
+          <div class="home-location__detail">
+            <dt class="home-location__label">Recinto</dt>
+            <dd class="home-location__value">{{ event.meetingPointName }}</dd>
+          </div>
+          <div class="home-location__detail">
+            <dt class="home-location__label">Dirección</dt>
+            <dd class="home-location__value">{{ event.meetingPointAddress }}</dd>
+          </div>
+          <div class="home-location__detail">
+            <dt class="home-location__label">Hora de concentración</dt>
+            <dd class="home-location__value">
+              <time [attr.datetime]="event.gatheringDateTimeIso">
+                {{ event.dateLabel }} · {{ event.gatheringTimeLabel }}
+              </time>
+            </dd>
+          </div>
+          <div class="home-location__detail">
+            <dt class="home-location__label">Coordenadas</dt>
+            <dd class="home-location__value home-location__value--mono">
+              {{ event.coordinatesLabel }}
+            </dd>
+          </div>
+        </dl>
+
+        <p class="home-location__notes">{{ event.meetingPointAccessNotes }}</p>
+
+        <div class="home-location__actions" cardFooter>
+          <cm-button variant="ghost" size="sm" routerLink="/itinerario">
+            Ver itinerario completo
+          </cm-button>
+          <cm-button variant="primary" size="sm" routerLink="/inscripcion">
+            Solicitar dorsal
+          </cm-button>
+        </div>
+      </cm-card>
+    </div>
   </div>
 </section>

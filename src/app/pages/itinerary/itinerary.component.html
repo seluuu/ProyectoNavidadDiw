@@ -1,22 +1,103 @@
-<section class="itinerary">
+<section class="itinerary" aria-labelledby="itinerary-heading">
   <div class="itinerary__container">
-    <p class="itinerary__eyebrow">Programa oficial · Regularidad y tránsito</p>
-    <h1 class="itinerary__title">Itinerario y programa</h1>
-    <p class="itinerary__lead">
-      Cronograma completo de la jornada desde las verificaciones técnicas hasta la entrega de
-      trofeos, acompañado del mapa de etapas con su alternativa textual detallada.
-    </p>
+    <cm-section-title
+      [eyebrow]="'Programa oficial · ' + event.dateLabel"
+      title="Itinerario y programa"
+      subtitle="Cronograma completo de la jornada desde la apertura del parque cerrado y las verificaciones técnicas hasta la entrega oficial de trofeos."
+      headingLevel="h1"
+      headingId="itinerary-heading"
+    />
 
-    <article class="itinerary__panel">
-      <h2 class="itinerary__panel-title">Sección en preparación</h2>
-      <p class="itinerary__panel-text">
-        En la Fase 5 se incorporarán los horarios cargados desde JSON y el mapa SVG interactivo con
-        los tramos de regularidad y enlace.
-      </p>
-      <div class="itinerary__actions">
-        <cm-button variant="primary" routerLink="/inscripcion">Reservar dorsal</cm-button>
-        <cm-button variant="ghost" routerLink="/catalogo">Explorar vehículos</cm-button>
+    <dl class="itinerary__summary">
+      <div class="itinerary__summary-item">
+        <dt class="itinerary__summary-label">Fecha</dt>
+        <dd class="itinerary__summary-value">
+          <time [attr.datetime]="event.dateIso">{{ event.dateLabel }}</time>
+        </dd>
       </div>
-    </article>
+      <div class="itinerary__summary-item">
+        <dt class="itinerary__summary-label">Parque Cerrado</dt>
+        <dd class="itinerary__summary-value">{{ event.meetingPointName }}</dd>
+      </div>
+      <div class="itinerary__summary-item">
+        <dt class="itinerary__summary-label">Distancia total</dt>
+        <dd class="itinerary__summary-value">
+          {{ totalDistanceKm() || event.totalDistanceKm }} km
+        </dd>
+      </div>
+      <div class="itinerary__summary-item">
+        <dt class="itinerary__summary-label">Etapas</dt>
+        <dd class="itinerary__summary-value">
+          {{ stages().length || event.stagesCount }} tramos oficiales
+        </dd>
+      </div>
+    </dl>
+
+    <section class="itinerary__schedule" aria-labelledby="itinerary-schedule-heading">
+      <cm-section-title
+        eyebrow="Horarios oficiales"
+        title="Cronograma de la jornada"
+        headingLevel="h2"
+        headingId="itinerary-schedule-heading"
+      />
+
+      @if (isLoading()) {
+        <div class="itinerary__status" role="status" aria-live="polite" aria-busy="true">
+          <p class="itinerary__status-text">Cargando cronograma oficial de la jornada...</p>
+          <div class="itinerary__skeleton-list" aria-hidden="true">
+            @for (slot of skeletonItems; track slot) {
+              <div class="itinerary__skeleton-row"></div>
+            }
+          </div>
+        </div>
+      } @else if (hasError()) {
+        <div class="itinerary__status">
+          <cm-alert variant="error" title="No se ha podido cargar el itinerario">
+            <p>{{ errorMessage() }}</p>
+          </cm-alert>
+          <div>
+            <cm-button variant="primary" (click)="onRetryLoad()">Reintentar carga</cm-button>
+          </div>
+        </div>
+      } @else {
+        <ol class="itinerary__timeline">
+          @for (item of schedule(); track item.id) {
+            <li class="itinerary__item">
+              <div class="itinerary__time-col">
+                <span class="itinerary__time-badge">
+                  <time [attr.datetime]="getDateTimeAttr(item.time)">{{ item.time }}</time>
+                  @if (item.endTime; as end) {
+                    <span aria-hidden="true">–</span>
+                    <time [attr.datetime]="getDateTimeAttr(end)">{{ end }}</time>
+                  }
+                </span>
+              </div>
+
+              <article class="itinerary__card">
+                <div class="itinerary__card-meta">
+                  <cm-badge [variant]="getKindVariant(item.kind)" size="sm">
+                    {{ getKindLabel(item.kind) }}
+                  </cm-badge>
+                  @if (item.distanceKm) {
+                    <cm-badge variant="leather" size="sm" [isMono]="true">
+                      {{ item.distanceKm }} km
+                    </cm-badge>
+                  }
+                </div>
+
+                <h3 class="itinerary__item-title">{{ item.title }}</h3>
+                <p class="itinerary__item-location">{{ item.location }}</p>
+                <p class="itinerary__item-desc">{{ item.description }}</p>
+              </article>
+            </li>
+          }
+        </ol>
+      }
+    </section>
+
+    <div class="itinerary__actions">
+      <cm-button variant="primary" routerLink="/inscripcion">Reservar dorsal</cm-button>
+      <cm-button variant="ghost" routerLink="/catalogo">Explorar vehículos</cm-button>
+    </div>
   </div>
 </section>

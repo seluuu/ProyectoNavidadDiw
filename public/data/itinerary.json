@@ -1,0 +1,159 @@
+{
+  "eventDate": "2026-12-19",
+  "totalDistanceKm": 168,
+  "schedule": [
+    {
+      "id": "sch-01-reception",
+      "time": "08:30",
+      "endTime": "09:00",
+      "title": "Recepción de participantes y apertura del Parque Cerrado",
+      "location": "Plaza Mayor de Segovia",
+      "description": "Entrega de acreditaciones, dorsales oficiales, libro de ruta (roadbook) y ubicación de vehículos por categorías históricas en el parque cerrado.",
+      "kind": "reception"
+    },
+    {
+      "id": "sch-02-inspection",
+      "time": "09:00",
+      "endTime": "09:45",
+      "title": "Verificaciones técnicas y administrativas",
+      "location": "Carpa Técnica · Plaza Mayor",
+      "description": "Comprobación documental, inspección de seguridad básica, calibración de cronómetros de regularidad y colocación de placas conmemorativas.",
+      "kind": "inspection"
+    },
+    {
+      "id": "sch-03-briefing",
+      "time": "09:45",
+      "endTime": "10:15",
+      "title": "Briefing oficial de pilotos y copilotos",
+      "location": "Teatro Juan Bravo · Plaza Mayor",
+      "description": "Reunión obligatoria con Dirección de Carrera para repasar velocidades medias de regularidad, controles secretos de paso y normas de seguridad vial.",
+      "kind": "briefing"
+    },
+    {
+      "id": "sch-04-start",
+      "time": "10:30",
+      "title": "Salida oficial del I Rally Classic Motor",
+      "location": "Arco de Salida · Plaza Mayor",
+      "description": "Banderazo de salida escalonado cada 60 segundos comenzando por los automóviles pre-guerra de mayor antigüedad.",
+      "kind": "stage"
+    },
+    {
+      "id": "sch-05-morning-stages",
+      "time": "10:45",
+      "endTime": "12:15",
+      "title": "Etapas 1 y 2: Tramo Real y Puerto de Navacerrada",
+      "location": "Segovia → La Granja → Navacerrada → Rascafría",
+      "description": "Enlace neutralizado hasta los jardines de La Granja seguido del primer sector cronometrado de regularidad histórica ascendiendo las Siete Revueltas.",
+      "kind": "stage",
+      "distanceKm": 58
+    },
+    {
+      "id": "sch-06-sierra-stage",
+      "time": "12:25",
+      "endTime": "13:35",
+      "title": "Etapa 3: Tramo de regularidad Puerto de Navafría",
+      "location": "Rascafría → Puerto de Navafría → Pedraza",
+      "description": "Recorrido técnico de montaña con cambios de media registrados en roadbook y llegada a la villa amurallada de Pedraza.",
+      "kind": "stage",
+      "distanceKm": 44
+    },
+    {
+      "id": "sch-07-lunch",
+      "time": "13:45",
+      "endTime": "15:30",
+      "title": "Parada de reagrupamiento y almuerzo de hermandad",
+      "location": "Plaza Mayor de Pedraza",
+      "description": "Exposición estática de los automóviles en la plaza porticada y comida tradicional castellana para pilotos, copilotos y acompañantes.",
+      "kind": "meal"
+    },
+    {
+      "id": "sch-08-afternoon-stages",
+      "time": "15:45",
+      "endTime": "17:05",
+      "title": "Etapas 4 y 5: Castillo de Turégano y regreso a Segovia",
+      "location": "Pedraza → Turégano → Torrecaballeros → Segovia",
+      "description": "Último sector cronometrado por carreteras secundarias de campiña seguido de tramo de enlace neutralizado hacia la meta final.",
+      "kind": "stage",
+      "distanceKm": 66
+    },
+    {
+      "id": "sch-09-finish",
+      "time": "17:15",
+      "title": "Llegada al Parque Cerrado y exposición abierta",
+      "location": "Plaza Mayor de Segovia",
+      "description": "Paso por el arco de meta, verificación final de carnets de control y apertura del parque cerrado para visitantes y aficionados.",
+      "kind": "stage"
+    },
+    {
+      "id": "sch-10-awards",
+      "time": "18:00",
+      "endTime": "19:00",
+      "title": "Entrega de trofeos y clausura oficial",
+      "location": "Salón de Actos · Ayuntamiento de Segovia",
+      "description": "Publicación de clasificaciones finales de regularidad, trofeos por categoría histórica, premio a la elegancia y vino español de despedida.",
+      "kind": "ceremony"
+    }
+  ],
+  "stages": [
+    {
+      "id": "stage-1",
+      "order": 1,
+      "name": "Tramo Real de San Ildefonso",
+      "origin": "Plaza Mayor de Segovia",
+      "destination": "Real Sitio de La Granja",
+      "estimatedTime": "10:30 – 11:05",
+      "distanceKm": 24,
+      "type": "transit",
+      "altitudeMaxM": 1190,
+      "highlights": "Salida neutralizada bordeando el Acueducto hacia la alameda real."
+    },
+    {
+      "id": "stage-2",
+      "order": 2,
+      "name": "Siete Revueltas y Navacerrada",
+      "origin": "La Granja",
+      "destination": "Rascafría",
+      "estimatedTime": "11:05 – 12:15",
+      "distanceKm": 34,
+      "type": "regularity",
+      "altitudeMaxM": 1858,
+      "highlights": "Ascenso clásico de montaña con cuatro controles horarios de paso."
+    },
+    {
+      "id": "stage-3",
+      "order": 3,
+      "name": "Puerto de Navafría",
+      "origin": "Rascafría",
+      "destination": "Villa de Pedraza",
+      "estimatedTime": "12:25 – 13:35",
+      "distanceKm": 44,
+      "type": "regularity",
+      "altitudeMaxM": 1773,
+      "highlights": "Pinares de altura, bajada técnica hacia Navafría y meta intermedia en Pedraza."
+    },
+    {
+      "id": "stage-4",
+      "order": 4,
+      "name": "Campiña y Castillo de Turégano",
+      "origin": "Pedraza",
+      "destination": "Turégano",
+      "estimatedTime": "15:45 – 16:25",
+      "distanceKm": 28,
+      "type": "regularity",
+      "altitudeMaxM": 1085,
+      "highlights": "Último sector cronometrado de regularidad con vistas al castillo medieval."
+    },
+    {
+      "id": "stage-5",
+      "order": 5,
+      "name": "Enlace final a Parque Cerrado",
+      "origin": "Turégano",
+      "destination": "Plaza Mayor de Segovia",
+      "estimatedTime": "16:25 – 17:15",
+      "distanceKm": 38,
+      "type": "transit",
+      "altitudeMaxM": 1120,
+      "highlights": "Retorno tranquilo en caravana histórica hasta el arco de llegada."
+    }
+  ]
+}

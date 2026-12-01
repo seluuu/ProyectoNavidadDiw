@@ -1,0 +1,124 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.meeting-map {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: $border-width-thin solid $color-border-accent;
+  border-radius: $radius-md;
+  background-color: $color-bg-surface;
+  box-shadow: $shadow-card;
+
+  &__svg {
+    width: 100%;
+    height: auto;
+  }
+
+  &__bg {
+    fill: $color-bg-base;
+  }
+
+  &__grid {
+    stroke: $color-border-subtle;
+    stroke-width: $border-width-thin;
+    opacity: 0.45;
+  }
+
+  &__blocks {
+    fill: $color-bg-surface;
+    stroke: $color-border-subtle;
+    stroke-width: $border-width-thin;
+  }
+
+  &__road {
+    fill: none;
+    stroke: $color-bg-elevated;
+    stroke-width: $space-4;
+    stroke-linecap: round;
+  }
+
+  &__route {
+    fill: none;
+    stroke: $color-burgundy-500;
+    stroke-width: $border-width-thick;
+    stroke-dasharray: $space-2 $space-2;
+    stroke-linecap: round;
+  }
+
+  &__plaza {
+    fill: $color-info-bg;
+    stroke: $color-brg-500;
+    stroke-width: $border-width-medium;
+  }
+
+  &__marker-primary {
+    fill: $color-brg-500;
+    stroke: $color-bg-elevated;
+    stroke-width: $border-width-medium;
+  }
+
+  &__marker-number {
+    fill: $color-text-on-dark;
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+  }
+
+  &__marker-secondary {
+    fill: $color-leather-500;
+    stroke: $color-bg-elevated;
+    stroke-width: $border-width-medium;
+  }
+
+  &__marker-accent {
+    fill: $color-burgundy-500;
+    stroke: $color-bg-elevated;
+    stroke-width: $border-width-medium;
+  }
+
+  &__label-title {
+    fill: $color-brg-700;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    letter-spacing: $letter-spacing-wide;
+  }
+
+  &__label-sub {
+    fill: $color-text-primary;
+    font-family: $font-body;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__compass-ring {
+    fill: $color-bg-base;
+    stroke: $color-border-strong;
+    stroke-width: $border-width-thin;
+  }
+
+  &__compass-arrow {
+    fill: $color-brg-700;
+  }
+
+  &__compass-label {
+    fill: $color-brg-700;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+  }
+
+  &__caption {
+    padding: $space-3 $space-4;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+    color: $color-text-secondary;
+    border-top: $border-width-thin solid $color-border-subtle;
+  }
+}

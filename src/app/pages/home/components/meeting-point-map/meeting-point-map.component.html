@@ -1,0 +1,81 @@
+<figure class="meeting-map">
+  <svg
+    class="meeting-map__svg"
+    viewBox="0 0 640 420"
+    role="img"
+    aria-labelledby="meeting-map-title meeting-map-desc"
+  >
+    <title id="meeting-map-title">Mapa del punto de encuentro en la Plaza Mayor de Segovia</title>
+    <desc id="meeting-map-desc">
+      Plano esquemático del casco histórico de Segovia mostrando el acceso por Calle Real, la Plaza
+      Mayor como Parque Cerrado y arco de salida, la carpa de verificaciones técnicas y el
+      aparcamiento de remolques hacia el Acueducto.
+    </desc>
+
+    <!-- Fondo cartográfico -->
+    <rect class="meeting-map__bg" x="0" y="0" width="640" height="420" />
+
+    <!-- Cuadrícula cartográfica sutil -->
+    <g class="meeting-map__grid" aria-hidden="true">
+      <line x1="80" y1="0" x2="80" y2="420" />
+      <line x1="160" y1="0" x2="160" y2="420" />
+      <line x1="240" y1="0" x2="240" y2="420" />
+      <line x1="320" y1="0" x2="320" y2="420" />
+      <line x1="400" y1="0" x2="400" y2="420" />
+      <line x1="480" y1="0" x2="480" y2="420" />
+      <line x1="560" y1="0" x2="560" y2="420" />
+      <line x1="0" y1="84" x2="640" y2="84" />
+      <line x1="0" y1="168" x2="640" y2="168" />
+      <line x1="0" y1="252" x2="640" y2="252" />
+      <line x1="0" y1="336" x2="640" y2="336" />
+    </g>
+
+    <!-- Manzanas del casco histórico -->
+    <g class="meeting-map__blocks" aria-hidden="true">
+      <rect x="44" y="40" width="150" height="90" rx="3" />
+      <rect x="44" y="250" width="136" height="110" rx="3" />
+      <rect x="430" y="42" width="166" height="104" rx="3" />
+      <rect x="448" y="268" width="148" height="100" rx="3" />
+    </g>
+
+    <!-- Red viaria secundaria -->
+    <path class="meeting-map__road" d="M 30 190 L 610 190" />
+    <path class="meeting-map__road" d="M 290 24 L 290 396" />
+
+    <!-- Acceso recomendado por Calle Real -->
+    <path class="meeting-map__route" d="M 548 340 L 420 246 L 348 214 L 310 196" />
+
+    <!-- Recinto Plaza Mayor · Parque Cerrado -->
+    <rect class="meeting-map__plaza" x="228" y="138" width="136" height="104" rx="4" />
+
+    <!-- Puntos de interés -->
+    <circle class="meeting-map__marker-primary" cx="296" cy="190" r="14" />
+    <text class="meeting-map__marker-number" x="296" y="195" text-anchor="middle">P</text>
+
+    <circle class="meeting-map__marker-secondary" cx="250" cy="158" r="9" />
+    <circle class="meeting-map__marker-accent" cx="548" cy="340" r="10" />
+
+    <!-- Etiquetas cartográficas -->
+    <text class="meeting-map__label-title" x="296" y="122" text-anchor="middle">
+      PLAZA MAYOR · PARQUE CERRADO
+    </text>
+    <text class="meeting-map__label-sub" x="218" y="158" text-anchor="end">Verificaciones</text>
+    <text class="meeting-map__label-sub" x="424" y="232" text-anchor="start">
+      Acceso Calle Real
+    </text>
+    <text class="meeting-map__label-sub" x="548" y="368" text-anchor="middle">
+      Remolques · Acueducto
+    </text>
+
+    <!-- Brújula técnica -->
+    <g transform="translate(584, 52)" aria-hidden="true">
+      <circle class="meeting-map__compass-ring" cx="0" cy="0" r="18" />
+      <path class="meeting-map__compass-arrow" d="M 0 -11 L 4 4 L 0 1 L -4 4 Z" />
+      <text class="meeting-map__compass-label" x="0" y="30" text-anchor="middle">N</text>
+    </g>
+  </svg>
+
+  <figcaption class="meeting-map__caption">
+    Plano de situación · Parque Cerrado en Plaza Mayor de Segovia (08:30 h)
+  </figcaption>
+</figure>

@@ -1,8 +1,23 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+@keyframes itinerary-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
 .itinerary {
-  padding-block: $space-7;
+  padding-block: $space-6;
+
+  @include respond-to(tablet) {
+    padding-block: $space-7;
+  }
 
   @include respond-to(desktop) {
     padding-block: $space-8;
@@ -12,49 +27,159 @@
     @include container;
     display: flex;
     flex-direction: column;
-    gap: $space-5;
+    gap: $space-6;
   }
 
-  &__eyebrow {
+  &__summary {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3;
+    padding: $space-4;
+    background-color: $color-bg-dark;
+    color: $color-text-on-dark;
+    border-radius: $radius-md;
+    border: $border-width-thin solid $color-border-accent;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: $space-5;
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: $space-5;
+    }
+  }
+
+  &__summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__summary-label {
     font-family: $font-mono;
     font-size: $font-size-xs;
     font-weight: $font-weight-semibold;
     letter-spacing: $letter-spacing-wider;
     text-transform: uppercase;
-    color: $color-text-accent;
+    color: $color-leather-300;
   }
 
-  &__title {
-    color: $color-brg-700;
+  &__summary-value {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    line-height: $line-height-mono;
+    font-variant-numeric: tabular-nums;
+    color: $color-text-on-dark;
   }
 
-  &__lead {
-    max-width: $container-narrow;
-    font-size: $font-size-md;
+  &__schedule,
+  &__status {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+  }
+
+  &__status-text {
+    font-family: $font-mono;
+    font-size: $font-size-sm;
     color: $color-text-secondary;
   }
 
-  &__panel {
+  &__skeleton-list {
     display: flex;
     flex-direction: column;
     gap: $space-4;
-    padding: $space-5;
+  }
+
+  &__skeleton-row {
+    height: $space-9;
+    border-radius: $radius-md;
     background-color: $color-bg-surface;
-    border: $border-width-thin solid $color-border-accent;
+    border: $border-width-thin solid $color-border-subtle;
+    animation: itinerary-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-3;
+    align-items: start;
+
+    @include respond-to(tablet) {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: $space-5;
+    }
+  }
+
+  &__time-col {
+    display: flex;
+    align-items: center;
+
+    @include respond-to(tablet) {
+      padding-top: $space-4;
+    }
+  }
+
+  &__time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-2 $space-3;
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-mono;
+    font-variant-numeric: tabular-nums;
+    color: $color-text-on-dark;
+    background-color: $color-brg-500;
+    border: $border-width-thin solid $color-brg-700;
+    border-radius: $radius-sm;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-4;
+    background-color: $color-bg-elevated;
+    border: $border-width-thin solid $color-border-subtle;
+    border-inline-start: $border-width-thick solid $color-leather-500;
     border-radius: $radius-md;
     box-shadow: $shadow-card;
 
     @include respond-to(tablet) {
-      padding: $space-6;
+      padding: $space-5;
     }
   }
 
-  &__panel-title {
-    font-size: $font-size-xl;
+  &__card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__item-title {
     color: $color-brg-700;
   }
 
-  &__panel-text {
+  &__item-location {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+    color: $color-text-accent;
+  }
+
+  &__item-desc {
     color: $color-text-secondary;
   }
 
