@@ -115,7 +115,7 @@
     align-items: start;
 
     @include respond-to(tablet) {
-      grid-template-columns: max-content minmax(0, 1fr);
+      grid-template-columns: $timeline-time-col-width minmax(0, 1fr);
       gap: $space-5;
     }
   }
@@ -139,10 +139,16 @@
     font-weight: $font-weight-bold;
     line-height: $line-height-mono;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
     color: $color-text-on-dark;
     background-color: $color-brg-500;
     border: $border-width-thin solid $color-brg-700;
     border-radius: $radius-sm;
+
+    @include respond-to(tablet) {
+      width: 100%;
+      justify-content: center;
+    }
   }
 
   &__card {

@@ -72,8 +72,10 @@
 
   &__copy {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: $space-3;
+    min-width: $space-0;
   }
 
   &__title {

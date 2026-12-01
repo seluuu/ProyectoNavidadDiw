@@ -2,6 +2,7 @@
 
 :host {
   display: inline-flex;
+  max-width: 100%;
   vertical-align: middle;
 }
 
@@ -10,12 +11,15 @@
   align-items: center;
   justify-content: center;
   gap: $space-1;
+  max-width: 100%;
   font-family: $font-body;
   font-weight: $font-weight-semibold;
   line-height: $line-height-snug;
   letter-spacing: $letter-spacing-wide;
+  text-align: center;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
   border: $border-width-thin solid transparent;
   border-radius: $radius-sm;
 

@@ -54,7 +54,7 @@
       position: static;
       flex-direction: row;
       align-items: center;
-      gap: $space-2;
+      gap: $space-1;
       padding: $space-0;
       background-color: transparent;
       border-bottom: 0;
@@ -103,7 +103,14 @@
 
     @include respond-to(tablet) {
       width: auto;
+      padding: $space-2;
+      font-size: $font-size-xs;
+      white-space: nowrap;
+    }
+
+    @include respond-to(desktop) {
       padding: $space-2 $space-3;
+      font-size: $font-size-sm;
     }
   }
 

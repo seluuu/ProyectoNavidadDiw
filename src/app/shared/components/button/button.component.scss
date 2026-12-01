@@ -3,6 +3,7 @@
 
 :host {
   display: inline-block;
+  max-width: 100%;
 }
 
 .btn {
@@ -10,6 +11,7 @@
   align-items: center;
   justify-content: center;
   gap: $space-2;
+  max-width: 100%;
   min-height: $control-min-height;
   padding: $space-2 $space-5;
   font-family: $font-body;
@@ -17,6 +19,7 @@
   font-weight: $font-weight-semibold;
   line-height: $line-height-snug;
   letter-spacing: $letter-spacing-wide;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
   border: $border-width-medium solid transparent;

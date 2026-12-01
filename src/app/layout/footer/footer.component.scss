@@ -20,6 +20,10 @@
 
     @include respond-to(tablet) {
       grid-template-columns: 1.5fr 1fr 1.25fr;
+      gap: $space-6;
+    }
+
+    @include respond-to(desktop) {
       gap: $space-7;
     }
   }
@@ -87,6 +91,7 @@
   &__meta {
     font-size: $font-size-sm;
     color: $color-chrome-300;
+    overflow-wrap: anywhere;
   }
 
   &__bottom {

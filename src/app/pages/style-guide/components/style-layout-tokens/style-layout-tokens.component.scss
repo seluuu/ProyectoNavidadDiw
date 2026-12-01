@@ -170,6 +170,12 @@
     gap: $space-3;
   }
 
+  &__bp-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
   &__bp-grid {
     display: grid;
     grid-template-columns: 1fr;

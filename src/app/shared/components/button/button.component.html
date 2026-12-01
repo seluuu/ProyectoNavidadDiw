@@ -1,3 +1,7 @@
+<ng-template #buttonContent>
+  <ng-content />
+</ng-template>
+
 @if (routerLink(); as link) {
   <a
     [class]="buttonClasses()"
@@ -6,7 +10,7 @@
     [attr.aria-disabled]="isDisabled() ? 'true' : null"
     [attr.tabindex]="isDisabled() ? -1 : null"
   >
-    <ng-content />
+    <ng-container [ngTemplateOutlet]="buttonContent" />
   </a>
 } @else {
   <button
@@ -15,6 +19,6 @@
     [disabled]="isDisabled()"
     [attr.aria-label]="ariaLabel()"
   >
-    <ng-content />
+    <ng-container [ngTemplateOutlet]="buttonContent" />
   </button>
 }

@@ -62,20 +62,24 @@
     &:empty {
       display: none;
     }
+  }
 
-    &--padding-none {
-      padding: $space-0;
-    }
+  &__header--padding-none {
+    padding: $space-0;
+  }
 
-    &--padding-sm {
-      padding: $space-3 $space-4;
-    }
+  &__header--padding-sm {
+    padding: $space-3 $space-4;
+  }
 
-    &--padding-md {
-      padding: $space-4 $space-5;
-    }
+  &__header--padding-md {
+    padding: $space-4 $space-5;
+  }
 
-    &--padding-lg {
+  &__header--padding-lg {
+    padding: $space-4 $space-5;
+
+    @include respond-to(tablet) {
       padding: $space-5 $space-6;
     }
   }
@@ -118,20 +122,24 @@
     &:empty {
       display: none;
     }
+  }
 
-    &--padding-none {
-      padding: $space-0;
-    }
+  &__footer--padding-none {
+    padding: $space-0;
+  }
 
-    &--padding-sm {
-      padding: $space-3 $space-4;
-    }
+  &__footer--padding-sm {
+    padding: $space-3 $space-4;
+  }
 
-    &--padding-md {
-      padding: $space-4 $space-5;
-    }
+  &__footer--padding-md {
+    padding: $space-4 $space-5;
+  }
 
-    &--padding-lg {
+  &__footer--padding-lg {
+    padding: $space-4 $space-5;
+
+    @include respond-to(tablet) {
       padding: $space-5 $space-6;
     }
   }

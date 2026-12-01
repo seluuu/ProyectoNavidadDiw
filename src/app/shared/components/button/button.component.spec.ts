@@ -30,6 +30,7 @@ describe('ButtonComponent', () => {
     expect(button?.classList.contains('btn--secondary')).toBe(true);
     expect(button?.classList.contains('btn--lg')).toBe(true);
     expect(button?.disabled).toBe(true);
+    expect(button?.textContent?.trim()).toBe('Enviar');
   });
 
   it('should render anchor with routerLink when link input is set', async () => {
@@ -40,5 +41,6 @@ describe('ButtonComponent', () => {
     expect(anchor).toBeTruthy();
     expect(anchor?.classList.contains('btn--ghost')).toBe(true);
     expect(anchor?.getAttribute('href')).toBe('/catalogo');
+    expect(anchor?.textContent?.trim()).toBe('Explorar catálogo');
   });
 });
