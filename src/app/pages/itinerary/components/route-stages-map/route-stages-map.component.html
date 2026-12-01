@@ -100,7 +100,11 @@
     <ol class="route-map__stage-list">
       @for (stage of stages(); track stage.id) {
         <li class="route-map__stage-item">
-          <cm-card variant="surface" tag="article">
+          <cm-card
+            variant="surface"
+            tag="article"
+            [ariaLabelledBy]="'stage-' + stage.id"
+          >
             <div cardHeader class="route-map__stage-header">
               <cm-badge variant="primary" size="sm" [isMono]="true">
                 Etapa {{ stage.order }}
@@ -110,7 +114,7 @@
               </cm-badge>
             </div>
 
-            <h4 class="route-map__stage-name">{{ stage.name }}</h4>
+            <h4 [id]="'stage-' + stage.id" class="route-map__stage-name">{{ stage.name }}</h4>
             <p class="route-map__stage-route">{{ stage.origin }} → {{ stage.destination }}</p>
             <p class="route-map__stage-highlights">{{ stage.highlights }}</p>
 

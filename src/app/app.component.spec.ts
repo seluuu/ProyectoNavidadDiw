@@ -25,6 +25,8 @@ describe('App', () => {
     expect(compiled.querySelector('a.skip-link')?.getAttribute('href')).toBe('#contenido');
     expect(compiled.querySelectorAll('header').length).toBe(1);
     expect(compiled.querySelectorAll('nav').length).toBe(1);
+    expect(compiled.querySelector('nav')?.getAttribute('aria-label')).toBeTruthy();
+    expect(compiled.querySelectorAll('main').length).toBe(1);
     expect(compiled.querySelector('main#contenido')).toBeTruthy();
     expect(compiled.querySelectorAll('footer').length).toBe(1);
   });

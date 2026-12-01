@@ -73,7 +73,7 @@
                 </span>
               </div>
 
-              <article class="itinerary__card">
+              <article class="itinerary__card" [attr.aria-labelledby]="'schedule-' + item.id">
                 <div class="itinerary__card-meta">
                   <cm-badge [variant]="getKindVariant(item.kind)" size="sm">
                     {{ getKindLabel(item.kind) }}
@@ -85,7 +85,7 @@
                   }
                 </div>
 
-                <h3 class="itinerary__item-title">{{ item.title }}</h3>
+                <h3 [id]="'schedule-' + item.id" class="itinerary__item-title">{{ item.title }}</h3>
                 <p class="itinerary__item-location">{{ item.location }}</p>
                 <p class="itinerary__item-desc">{{ item.description }}</p>
               </article>
