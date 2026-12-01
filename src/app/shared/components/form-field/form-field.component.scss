@@ -73,7 +73,8 @@
     }
 
     &:focus,
-    &:focus-visible {
+    &:focus-visible,
+    &:focus-within {
       border-color: $color-brg-500;
       outline: $focus-ring-width solid $color-focus;
       outline-offset: $focus-ring-offset;

@@ -30,4 +30,21 @@ describe('App', () => {
     expect(compiled.querySelector('main#contenido')).toBeTruthy();
     expect(compiled.querySelectorAll('footer').length).toBe(1);
   });
+
+  it('should focus main#contenido without navigating when activating skip link', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const skipLink = compiled.querySelector<HTMLAnchorElement>('a.skip-link');
+    const main = compiled.querySelector<HTMLElement>('main#contenido');
+
+    expect(skipLink).toBeTruthy();
+    expect(main).toBeTruthy();
+
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
+    skipLink?.dispatchEvent(clickEvent);
+
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(main);
+  });
 });

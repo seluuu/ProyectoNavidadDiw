@@ -1,9 +1,11 @@
 <div class="app-shell">
-  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <a class="skip-link" href="#contenido" (click)="onSkipToContent($event)">
+    Saltar al contenido principal
+  </a>
 
   <cm-header />
 
-  <main id="contenido" class="app-shell__main" tabindex="-1">
+  <main #mainContent id="contenido" class="app-shell__main" tabindex="-1">
     <router-outlet />
   </main>
 
