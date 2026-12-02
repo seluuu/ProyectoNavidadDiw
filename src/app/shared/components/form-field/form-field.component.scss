@@ -144,7 +144,7 @@
       height: $space-3;
       border-right: $border-width-medium solid $color-white;
       border-bottom: $border-width-medium solid $color-white;
-      transform: rotate(45deg) translateY(-$border-width-thin);
+      transform: rotate($angle-checkmark) translateY(-$border-width-thin);
     }
   }
 

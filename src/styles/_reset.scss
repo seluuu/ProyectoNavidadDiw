@@ -113,8 +113,8 @@ table {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms;
+    animation-duration: $duration-reduced-motion;
     animation-iteration-count: 1;
-    transition-duration: 0.01ms;
+    transition-duration: $duration-reduced-motion;
   }
 }

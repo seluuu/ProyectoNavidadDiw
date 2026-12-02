@@ -4,11 +4,11 @@
 @keyframes home-pulse {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: $opacity-skeleton-low;
   }
 
   50% {
-    opacity: 0.9;
+    opacity: $opacity-skeleton-high;
   }
 }
 
@@ -38,7 +38,7 @@
   &__container {
     @include container;
     position: relative;
-    z-index: 1;
+    z-index: $z-content;
     padding-block: $space-7;
 
     @include respond-to(tablet) {
@@ -174,7 +174,7 @@
     border-radius: $radius-md;
     background-color: $color-bg-surface;
     border: $border-width-thin solid $color-border-subtle;
-    animation: home-pulse 1.4s ease-in-out infinite;
+    animation: home-pulse $animation-skeleton-pulse;
   }
 
   &__actions {

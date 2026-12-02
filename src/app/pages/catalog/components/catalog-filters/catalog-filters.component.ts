@@ -38,6 +38,14 @@ const SORT_OPTIONS: readonly SortSelectOption[] = [
   { value: 'name-asc', label: 'Marca y modelo (A–Z)' },
 ];
 
+function isCategoryFilterValue(value: string): value is VehicleCategory | 'all' {
+  return value === 'all' || VEHICLE_CATEGORIES.some((category) => category === value);
+}
+
+function isSortOptionValue(value: string): value is VehicleSortOption {
+  return SORT_OPTIONS.some((option) => option.value === value);
+}
+
 /**
  * Barra de filtros interactivos en tiempo real del catálogo de vehículos.
  * Comunica cada cambio mediante salidas de señales (`output()`) hacia el contenedor
@@ -81,26 +89,31 @@ export class CatalogFiltersComponent {
   });
 
   protected onSearchInput(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    this.searchTermChange.emit(target.value);
+    if (event.target instanceof HTMLInputElement) {
+      this.searchTermChange.emit(event.target.value);
+    }
   }
 
   protected onCategoryChange(event: Event): void {
-    const target = event.target as HTMLSelectElement;
-    this.categoryChange.emit(target.value as VehicleCategory | 'all');
+    if (event.target instanceof HTMLSelectElement && isCategoryFilterValue(event.target.value)) {
+      this.categoryChange.emit(event.target.value);
+    }
   }
 
   protected onMaxYearInput(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    const parsedYear = Number(target.value);
+    if (!(event.target instanceof HTMLInputElement)) {
+      return;
+    }
+    const parsedYear = Number(event.target.value);
     if (Number.isFinite(parsedYear)) {
       this.maxYearChange.emit(parsedYear);
     }
   }
 
   protected onSortChange(event: Event): void {
-    const target = event.target as HTMLSelectElement;
-    this.sortByChange.emit(target.value as VehicleSortOption);
+    if (event.target instanceof HTMLSelectElement && isSortOptionValue(event.target.value)) {
+      this.sortByChange.emit(event.target.value);
+    }
   }
 
   protected onResetClick(): void {

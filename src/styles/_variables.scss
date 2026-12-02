@@ -176,13 +176,24 @@ $header-height-desktop: 5rem;
 $timeline-time-col-width: 9rem; // Ancho uniforme de la columna horaria del cronograma en tablet/escritorio
 
 // --------------------------------------------------------------------------
-// 8. Transiciones (sutiles, <= 200ms) y capas (z-index)
+// 8. Transiciones (sutiles, <= 200ms), animaciones, opacidades y capas
 // --------------------------------------------------------------------------
 
 $transition-fast: 150ms ease-in-out;
 $transition-base: 200ms ease-in-out;
+$duration-reduced-motion: 0.01ms;
+$animation-skeleton-pulse: 1.4s ease-in-out infinite;
+
+$opacity-map-grid: 0.45;
+$opacity-skeleton-low: 0.55;
+$opacity-map-contours: 0.65;
+$opacity-skeleton-high: 0.9;
+
+$angle-checkmark: 45deg;
+$scale-media-hover: 1.02;
 
 $z-base: 0;
+$z-content: 1;
 $z-dropdown: 100;
 $z-sticky: 200;
 $z-header: 300;

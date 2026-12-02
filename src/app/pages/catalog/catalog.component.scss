@@ -4,11 +4,11 @@
 @keyframes catalog-pulse {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: $opacity-skeleton-low;
   }
 
   50% {
-    opacity: 0.9;
+    opacity: $opacity-skeleton-high;
   }
 }
 
@@ -77,7 +77,7 @@
     width: 100%;
     aspect-ratio: 3 / 2;
     background-color: $color-border-subtle;
-    animation: catalog-pulse 1.4s ease-in-out infinite;
+    animation: catalog-pulse $animation-skeleton-pulse;
   }
 
   &__skeleton-body {
@@ -93,7 +93,7 @@
     height: $space-4;
     border-radius: $radius-sm;
     background-color: $color-border-subtle;
-    animation: catalog-pulse 1.4s ease-in-out infinite;
+    animation: catalog-pulse $animation-skeleton-pulse;
 
     &--short {
       width: 40%;

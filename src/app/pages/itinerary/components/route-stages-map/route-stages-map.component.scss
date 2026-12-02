@@ -33,7 +33,7 @@
     fill: none;
     stroke: $color-border-subtle;
     stroke-width: $border-width-thin;
-    opacity: 0.65;
+    opacity: $opacity-map-contours;
   }
 
   &__path-transit,

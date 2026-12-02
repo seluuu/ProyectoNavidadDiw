@@ -21,7 +21,7 @@
     transition: transform $transition-base;
 
     &:hover {
-      transform: scale(1.02);
+      transform: scale($scale-media-hover);
     }
   }
 

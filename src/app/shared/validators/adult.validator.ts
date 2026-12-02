@@ -65,6 +65,13 @@ function calculateAgeOnDate(birth: CalendarDate, reference: CalendarDate): numbe
   return age;
 }
 
+function resolveReferenceDate(referenceDateIso?: string): CalendarDate {
+  if (!referenceDateIso) {
+    return getTodayCalendarDate();
+  }
+  return parseIsoCalendarDate(referenceDateIso) ?? getTodayCalendarDate();
+}
+
 /**
  * Crea un validador de mayoría de edad (`>= minAge`) a partir de una fecha ISO (`AAAA-MM-DD`).
  * Si se indica `referenceDateIso`, calcula la edad en la fecha oficial del evento evitando
@@ -76,7 +83,6 @@ export function adultValidator(
 ): ValidatorFn {
   return (control: AbstractControl<unknown>): ValidationErrors | null => {
     const rawValue = typeof control.value === 'string' ? control.value.trim() : '';
-
     if (rawValue.length === 0) {
       return null;
     }
@@ -86,22 +92,14 @@ export function adultValidator(
       return { invalidDate: true };
     }
 
-    const referenceDate = referenceDateIso
-      ? (parseIsoCalendarDate(referenceDateIso) ?? getTodayCalendarDate())
-      : getTodayCalendarDate();
-
+    const referenceDate = resolveReferenceDate(referenceDateIso);
     if (isAfter(birthDate, referenceDate)) {
       return { futureDate: true };
     }
 
     const age = calculateAgeOnDate(birthDate, referenceDate);
     if (age < minAge) {
-      return {
-        underage: {
-          requiredAge: minAge,
-          actualAge: age,
-        },
-      };
+      return { underage: { requiredAge: minAge, actualAge: age } };
     }
 
     return null;
